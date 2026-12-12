@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="408" viewBox="0 0 1120 408" role="img" aria-labelledby="title desc">
+  <title id="title">双语词表对引用结果的影响</title>
+  <desc id="desc">在 30 条模拟查询中，双语词表让有依据题的正确引用从 11 条增到 20 条，也让无依据题中的误引从 0 条增到 1 条。每格表示一道题。</desc>
+  <rect width="1120" height="408" rx="18" fill="#F4F6F1"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#193D36">
+    <text x="38" y="52" font-size="27" font-weight="700">双语词表多找对了 9 条，也多引错了 1 条</text>
+    <text x="1082" y="50" text-anchor="end" font-size="18" fill="#48645D">30 条模拟查询　·　覆盖门槛 0.55</text>
+    <path stroke="#CEDBD2" d="M38 79H1082 M38 228H1082 M38 356H1082"/>
+    <g fill="#526C65" font-size="17">
+      <text x="38" y="113">引用表现</text>
+      <text x="259" y="113">原词 BM25</text>
+      <text x="638" y="113">双语 BM25</text>
+      <text x="1082" y="113" text-anchor="end">变化</text>
+    </g>
+    <g transform="translate(0 0)">
+      <text x="38" y="160" font-size="24" font-weight="650">正确引用</text>
+      <text x="38" y="196" font-size="18" fill="#526C65">20 道有依据题</text>
+      <text x="1082" y="184" text-anchor="end" font-size="32" font-weight="700" fill="#087961">+9</text>
+      <g transform="translate(259 0)">
+        <text y="161" font-size="26" font-weight="650" fill="#53736C">11 / 20</text>
+        <rect x="0" y="177" width="13" height="23" rx="3" fill="#53736C"/>
+        <rect x="16" y="177" width="13" height="23" rx="3" fill="#53736C"/>
+        <rect x="32" y="177" width="13" height="23" rx="3" fill="#53736C"/>
+        <rect x="48" y="177" width="13" height="23" rx="3" fill="#53736C"/>
+        <rect x="64" y="177" width="13" height="23" rx="3" fill="#53736C"/>
+        <rect x="80" y="177" width="13" height="23" rx="3" fill="#53736C"/>
+        <rect x="96" y="177" width="13" height="23" rx="3" fill="#53736C"/>
+        <rect x="112" y="177" width="13" height="23" rx="3" fill="#53736C"/>
+        <rect x="128" y="177" width="13" height="23" rx="3" fill="#53736C"/>
+        <rect x="144" y="177" width="13" height="23" rx="3" fill="#53736C"/>
+        <rect x="160" y="177" width="13" height="23" rx="3" fill="#53736C"/>
+        <rect x="176" y="177" width="13" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="192" y="177" width="13" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="208" y="177" width="13" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="224" y="177" width="13" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="240" y="177" width="13" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="256" y="177" width="13" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="272" y="177" width="13" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="288" y="177" width="13" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="304" y="177" width="13" height="23" rx="3" fill="#DBE3DB"/>
+      </g>
+      <g transform="translate(638 0)">
+        <text y="161" font-size="26" font-weight="650" fill="#087961">20 / 20</text>
+        <rect x="0" y="177" width="13" height="23" rx="3" fill="#087961"/>
+        <rect x="16" y="177" width="13" height="23" rx="3" fill="#087961"/>
+        <rect x="32" y="177" width="13" height="23" rx="3" fill="#087961"/>
+        <rect x="48" y="177" width="13" height="23" rx="3" fill="#087961"/>
+        <rect x="64" y="177" width="13" height="23" rx="3" fill="#087961"/>
+        <rect x="80" y="177" width="13" height="23" rx="3" fill="#087961"/>
+        <rect x="96" y="177" width="13" height="23" rx="3" fill="#087961"/>
+        <rect x="112" y="177" width="13" height="23" rx="3" fill="#087961"/>
+        <rect x="128" y="177" width="13" height="23" rx="3" fill="#087961"/>
+        <rect x="144" y="177" width="13" height="23" rx="3" fill="#087961"/>
+        <rect x="160" y="177" width="13" height="23" rx="3" fill="#087961"/>
+        <rect x="176" y="177" width="13" height="23" rx="3" fill="#087961"/>
+        <rect x="192" y="177" width="13" height="23" rx="3" fill="#087961"/>
+        <rect x="208" y="177" width="13" height="23" rx="3" fill="#087961"/>
+        <rect x="224" y="177" width="13" height="23" rx="3" fill="#087961"/>
+        <rect x="240" y="177" width="13" height="23" rx="3" fill="#087961"/>
+        <rect x="256" y="177" width="13" height="23" rx="3" fill="#087961"/>
+        <rect x="272" y="177" width="13" height="23" rx="3" fill="#087961"/>
+        <rect x="288" y="177" width="13" height="23" rx="3" fill="#087961"/>
+        <rect x="304" y="177" width="13" height="23" rx="3" fill="#087961"/>
+      </g>
+    </g>
+    <g transform="translate(0 119)">
+      <text x="38" y="160" font-size="24" font-weight="650">误引</text>
+      <text x="38" y="196" font-size="18" fill="#526C65">10 道无依据题</text>
+      <text x="1082" y="184" text-anchor="end" font-size="32" font-weight="700" fill="#BD4627">+1</text>
+      <g transform="translate(259 0)">
+        <text y="161" font-size="26" font-weight="650" fill="#53736C">0 / 10</text>
+        <rect x="0" y="177" width="29" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="32" y="177" width="29" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="64" y="177" width="29" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="96" y="177" width="29" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="128" y="177" width="29" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="160" y="177" width="29" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="192" y="177" width="29" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="224" y="177" width="29" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="256" y="177" width="29" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="288" y="177" width="29" height="23" rx="3" fill="#DBE3DB"/>
+      </g>
+      <g transform="translate(638 0)">
+        <text y="161" font-size="26" font-weight="650" fill="#BD4627">1 / 10</text>
+        <rect x="0" y="177" width="29" height="23" rx="3" fill="#BD4627"/>
+        <rect x="32" y="177" width="29" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="64" y="177" width="29" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="96" y="177" width="29" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="128" y="177" width="29" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="160" y="177" width="29" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="192" y="177" width="29" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="224" y="177" width="29" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="256" y="177" width="29" height="23" rx="3" fill="#DBE3DB"/>
+        <rect x="288" y="177" width="29" height="23" rx="3" fill="#DBE3DB"/>
+      </g>
+    </g>
+    <text x="38" y="389" font-size="17" fill="#526C65">每格代表一道题，深色为计入该项的题目。</text>
+    <text x="1082" y="389" text-anchor="end" fill="#9D3C25" font-size="17" font-weight="600">Q28　查询指定 PDF，命中文档只说明 JSONL</text>
+  </g>
+</svg>

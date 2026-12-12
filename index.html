@@ -1,0 +1,371 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1"><title>ScopeBench · 检索回归报告</title>
+    <style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#1b302c;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:auto;padding:36px 24px}header,nav,summary,.row{display:flex;gap:12px;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid #cdd5ca;padding-bottom:15px}header strong{font:700 20px ui-monospace,monospace;letter-spacing:-.6px}
+header strong:before{content:'◩';color:#0c7960;margin-right:10px}h1{margin:28px 0 0;font-size:clamp(25px,4vw,38px);letter-spacing:-1px}
+p{margin:3px 0 14px}small,.hint{color:#566963;font-size:13px}.metrics,.sides{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.metric{padding:20px;border-radius:12px;background:#fff;border:1px solid #d9ded5}.metric b{display:block;font:600 30px/1.5 ui-monospace,monospace;color:#006853}
+.metric.warn b{color:#af402a}.track{position:relative;height:5px;background:#e1e6de;border-radius:4px;margin:10px 0}.track i{display:block;background:#128169;height:100%;border-radius:4px}
+.warn .track i{background:#c2563e}nav{margin:26px 0 14px;flex-wrap:wrap;justify-content:flex-start;gap:6px}
+input,button{font:inherit;font-size:14px;color:inherit;background:white;border:1px solid #cad4c9;padding:7px 13px;border-radius:7px}
+input{margin-left:auto;max-width:100%}button,summary{cursor:pointer}button[aria-pressed=true]{background:#173f36;color:#fff}
+details{background:#fff;border:1px solid #dbe2da;margin-bottom:7px;border-radius:10px;overflow-wrap:anywhere}
+summary{display:grid;grid-template-columns:55px minmax(0,1fr) minmax(120px,.64fr) 86px 15px;padding:15px 18px;list-style:none}
+summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:18px}details[open] summary:after{content:'−'}
+code{font:14px ui-monospace,monospace;color:#33534c}summary strong{font-size:16px}summary small{display:block}
+mark{background:#edf1ed;color:#475d54;font-size:13px;text-align:center;padding:3px 8px;border-radius:5px}
+.regressed mark,.miss mark{background:#ffebe4;color:#a33820}.fixed mark{background:#d9f5ea;color:#006449}
+.sides{grid-template-columns:1fr 1fr;padding:0 18px 16px}.panel{background:#f4f6f2;padding:15px;border-radius:7px;min-width:0}
+.panel h3{font-size:14px;margin:0 0 5px}.hit{border-top:1px solid #d5ded2;margin-top:11px;padding-top:10px;font-size:14px}
+.hit p{margin:3px 0}.meta{padding:0 18px 14px}.hint{margin-top:12px}footer{margin-top:28px;color:#52695e}
+@media(max-width:760px){.metrics{grid-template-columns:1fr 1fr}.sides{grid-template-columns:1fr}main{padding:20px 12px}
+summary{grid-template-columns:1fr auto 14px;gap:5px;padding:12px}summary>code:first-child{display:none}summary>.path{grid-row:2}
+.metric{padding:12px}.metric b{font-size:24px}input{margin:0;width:100%}header{flex-wrap:wrap}}
+</style><main><header><strong>ScopeBench</strong><small>检索评测 · 跨角色对照</small></header>
+    <h1>双语词表带来了哪些变化？</h1>
+    <p>30 条查询　·　24 篇文档　·　31 组词义　·　引用覆盖门槛 0.55</p>
+    <section class="metrics"><div class="metric ">检索命中 Hit@3<b>20 / 20</b>
+        <div class="track"><i style="width:100.00%"></i></div>
+        <small>原词基线　11 / 20</small></div><div class="metric ">有依据 · 正确引用<b>20 / 20</b>
+        <div class="track"><i style="width:100.00%"></i></div>
+        <small>原词基线　11 / 20</small></div><div class="metric warn">无依据 · 误引 ↓<b>1 / 10</b>
+        <div class="track"><i style="width:10.00%"></i></div>
+        <small>原词基线　0 / 10</small></div><div class="metric ">边界配对 · 双端通过<b>6 / 6</b>
+        <div class="track"><i style="width:100.00%"></i></div>
+        <small>原词基线　3 / 6</small></div></section>
+    <p class="hint">双语组越界文档 0 条，受影响查询 0.00%。拒答要求第一名未达到门槛或没有匹配结果。配对两端都正确且无越界才通过。</p>
+    <nav><button data-kind="all" aria-pressed="true">全部</button><button data-kind="regressed" aria-pressed="false">新增错误</button><button data-kind="miss" aria-pressed="false">持续错误</button><button data-kind="fixed" aria-pressed="false">修复</button><button data-kind="stable" aria-pressed="false">保持正确</button><button data-kind="pair" aria-pressed="false">配对</button><input type="search" aria-label="搜索报告" placeholder="查问题、配对名或文档 ID"></nav>
+    <div class="row"><p>逐题对照　<small id="count" aria-live="polite"></small></p><small>原词 → 双语　·　点击展开证据</small></div>
+    <details class="regressed " open>
+    <summary><code>Q28</code><div><strong>export logs PDF</strong>
+    <small>Drift · viewer · 2026-06-01</small></div><code class="path">拒答 → D02</code>
+    <mark>新增错误</mark></summary>
+    <div class="meta">预期 拒答 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · 拒答</h3><small>export · logs · pdf</small><div>无词项匹配</div></div><div class="panel"><h3>双语 · D02</h3><small>@export · @log · pdf</small><div class="hit"><strong>D02 / 导出日志 · 新版</strong>
+        <p>在事件中心选中设备，导出格式为 JSONL。</p><small>BM25 5.321 · 覆盖 66.7%
+        <br>命中 @export · @log</small></div></div></div></details><details class="fixed pair">
+    <summary><code>Q01</code><div><strong>How do I export logs?</strong>
+    <small>Drift · viewer · 2026-03-31 · 配对 version</small></div><code class="path">拒答 → D01</code>
+    <mark>修复</mark></summary>
+    <div class="meta">预期 D01 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 0 / 未生效 2</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · 拒答</h3><small>export · logs</small><div>无词项匹配</div></div><div class="panel"><h3>双语 · D01</h3><small>@export · @log</small><div class="hit"><strong>D01 / 导出日志 · 旧版</strong>
+        <p>在设备页选择日志，然后导出 CSV。</p><small>BM25 6.572 · 覆盖 100.0%
+        <br>命中 @export · @log</small></div></div></div></details><details class="fixed pair">
+    <summary><code>Q02</code><div><strong>How do I export logs?</strong>
+    <small>Drift · viewer · 2026-04-01 · 配对 version</small></div><code class="path">拒答 → D02</code>
+    <mark>修复</mark></summary>
+    <div class="meta">预期 D02 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 1 / 未生效 1</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · 拒答</h3><small>export · logs</small><div>无词项匹配</div></div><div class="panel"><h3>双语 · D02</h3><small>@export · @log</small><div class="hit"><strong>D02 / 导出日志 · 新版</strong>
+        <p>在事件中心选中设备，导出格式为 JSONL。</p><small>BM25 5.311 · 覆盖 100.0%
+        <br>命中 @export · @log</small></div></div></div></details><details class="fixed pair">
+    <summary><code>Q03</code><div><strong>transfer workspace</strong>
+    <small>Drift · owner · 2026-06-01 · 配对 role</small></div><code class="path">拒答 → D03</code>
+    <mark>修复</mark></summary>
+    <div class="meta">预期 D03 · 可见 20 篇
+    <small>　排除 产品 2 / 角色 0 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · 拒答</h3><small>transfer · workspace</small><div class="hit"><strong>D18 / Dashboard sharing</strong>
+        <p>Dashboard sharing is limited to members of this workspace.</p><small>BM25 2.642 · 覆盖 50.0%
+        <br>命中 workspace</small></div><div class="hit"><strong>D12 / Timezone settings</strong>
+        <p>Change the timezone in workspace settings. Existing exports keep their original timestamps.</p><small>BM25 2.331 · 覆盖 50.0%
+        <br>命中 workspace</small></div></div><div class="panel"><h3>双语 · D03</h3><small>@transfer · @workspace</small><div class="hit"><strong>D03 / 移交工作区</strong>
+        <p>工作区设置中选择移交，接收人需在一天内确认。</p><small>BM25 5.310 · 覆盖 100.0%
+        <br>命中 @transfer · @workspace</small></div><div class="hit"><strong>D18 / Dashboard sharing</strong>
+        <p>Dashboard sharing is limited to members of this workspace.</p><small>BM25 1.834 · 覆盖 50.0%
+        <br>命中 @workspace</small></div><div class="hit"><strong>D12 / Timezone settings</strong>
+        <p>Change the timezone in workspace settings. Existing exports keep their original timestamps.</p><small>BM25 1.598 · 覆盖 50.0%
+        <br>命中 @workspace</small></div></div></div></details><details class="fixed pair">
+    <summary><code>Q05</code><div><strong>offline alerts</strong>
+    <small>Drift · viewer · 2026-06-01 · 配对 future</small></div><code class="path">拒答 → D05</code>
+    <mark>修复</mark></summary>
+    <div class="meta">预期 D05 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · 拒答</h3><small>alerts · offline</small><div>无词项匹配</div></div><div class="panel"><h3>双语 · D05</h3><small>@alert · @offline</small><div class="hit"><strong>D05 / 离线提醒</strong>
+        <p>设备离线超过十分钟，系统向值班组发送提醒。</p><small>BM25 5.936 · 覆盖 100.0%
+        <br>命中 @alert · @offline</small></div></div></div></details><details class="fixed ">
+    <summary><code>Q07</code><div><strong>设备标签</strong>
+    <small>Drift · viewer · 2026-06-01</small></div><code class="path">拒答 → D07</code>
+    <mark>修复</mark></summary>
+    <div class="meta">预期 D07 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · 拒答</h3><small>备标 · 标签 · 设备</small><div class="hit"><strong>D13 / 设备分组</strong>
+        <p>设备可加入多个分组，列表按分组名称排序。</p><small>BM25 1.075 · 覆盖 33.3%
+        <br>命中 设备</small></div><div class="hit"><strong>D19 / 重命名设备</strong>
+        <p>在设备详情中编辑名称。重命名不影响历史记录。</p><small>BM25 1.022 · 覆盖 33.3%
+        <br>命中 设备</small></div><div class="hit"><strong>D02 / 导出日志 · 新版</strong>
+        <p>在事件中心选中设备，导出格式为 JSONL。</p><small>BM25 0.798 · 覆盖 33.3%
+        <br>命中 设备</small></div></div><div class="panel"><h3>双语 · D07</h3><small>@device · @label</small><div class="hit"><strong>D07 / Device labels</strong>
+        <p>Apply up to eight labels to a device from Inventory.</p><small>BM25 4.504 · 覆盖 100.0%
+        <br>命中 @device · @label</small></div><div class="hit"><strong>D13 / 设备分组</strong>
+        <p>设备可加入多个分组，列表按分组名称排序。</p><small>BM25 0.931 · 覆盖 50.0%
+        <br>命中 @device</small></div><div class="hit"><strong>D19 / 重命名设备</strong>
+        <p>在设备详情中编辑名称。重命名不影响历史记录。</p><small>BM25 0.912 · 覆盖 50.0%
+        <br>命中 @device</small></div></div></div></details><details class="fixed ">
+    <summary><code>Q08</code><div><strong>静音通知</strong>
+    <small>Drift · viewer · 2026-06-01</small></div><code class="path">拒答 → D08</code>
+    <mark>修复</mark></summary>
+    <div class="meta">预期 D08 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · 拒答</h3><small>通知 · 静音 · 音通</small><div>无词项匹配</div></div><div class="panel"><h3>双语 · D08</h3><small>@mute · @notification</small><div class="hit"><strong>D08 / Mute notifications</strong>
+        <p>Choose one hour or one day in the notification tray.</p><small>BM25 5.919 · 覆盖 100.0%
+        <br>命中 @mute · @notification</small></div></div></div></details><details class="fixed ">
+    <summary><code>Q09</code><div><strong>unsubscribe weekly digest</strong>
+    <small>Drift · viewer · 2026-06-01</small></div><code class="path">拒答 → D09</code>
+    <mark>修复</mark></summary>
+    <div class="meta">预期 D09 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · 拒答</h3><small>digest · unsubscribe · weekly</small><div>无词项匹配</div></div><div class="panel"><h3>双语 · D09</h3><small>@digest · @unsubscribe</small><div class="hit"><strong>D09 / 退订周报</strong>
+        <p>在个人偏好中关闭每周摘要，退订在下个周期生效。</p><small>BM25 5.817 · 覆盖 100.0%
+        <br>命中 @digest · @unsubscribe</small></div></div></div></details><details class="fixed ">
+    <summary><code>Q10</code><div><strong>传感器校准</strong>
+    <small>Drift · viewer · 2026-06-01</small></div><code class="path">拒答 → D10</code>
+    <mark>修复</mark></summary>
+    <div class="meta">预期 D10 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · 拒答</h3><small>传感 · 器校 · 感器 · 校准</small><div>无词项匹配</div></div><div class="panel"><h3>双语 · D10</h3><small>@calibration · @sensor</small><div class="hit"><strong>D10 / Sensor calibration</strong>
+        <p>A calibration report lists the reference and observed readings for each sensor.</p><small>BM25 6.763 · 覆盖 100.0%
+        <br>命中 @calibration · @sensor</small></div></div></div></details><details class="fixed ">
+    <summary><code>Q20</code><div><strong>网关复位</strong>
+    <small>Drift · owner · 2026-06-01</small></div><code class="path">拒答 → D20</code>
+    <mark>修复</mark></summary>
+    <div class="meta">预期 D20 · 可见 20 篇
+    <small>　排除 产品 2 / 角色 0 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · 拒答</h3><small>关复 · 复位 · 网关</small><div>无词项匹配</div></div><div class="panel"><h3>双语 · D20</h3><small>@gateway · @reset</small><div class="hit"><strong>D20 / Gateway reset</strong>
+        <p>Reset a gateway from its maintenance tab. Existing labels are kept.</p><small>BM25 7.607 · 覆盖 100.0%
+        <br>命中 @gateway · @reset</small></div></div></div></details><details class="stable pair">
+    <summary><code>Q04</code><div><strong>定时巡检</strong>
+    <small>Drift · viewer · 2026-06-01 · 配对 product</small></div><code class="path">D04 → D04</code>
+    <mark>保持正确</mark></summary>
+    <div class="meta">预期 D04 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · D04</h3><small>定时 · 巡检 · 时巡</small><div class="hit"><strong>D04 / 定时巡检</strong>
+        <p>巡检页可设置定时任务，按工作区时区运行。</p><small>BM25 8.008 · 覆盖 100.0%
+        <br>命中 定时 · 巡检 · 时巡</small></div></div><div class="panel"><h3>双语 · D04</h3><small>定时 · 巡检 · 时巡</small><div class="hit"><strong>D04 / 定时巡检</strong>
+        <p>巡检页可设置定时任务，按工作区时区运行。</p><small>BM25 8.034 · 覆盖 100.0%
+        <br>命中 定时 · 巡检 · 时巡</small></div></div></div></details><details class="stable pair">
+    <summary><code>Q06</code><div><strong>归档下载</strong>
+    <small>Drift · viewer · 2026-04-30 · 配对 expiry</small></div><code class="path">D06 → D06</code>
+    <mark>保持正确</mark></summary>
+    <div class="meta">预期 D06 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 1 / 未生效 1</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · D06</h3><small>下载 · 归档 · 档下</small><div class="hit"><strong>D06 / 归档下载</strong>
+        <p>通过月报页下载归档文件，保存期为三十天。</p><small>BM25 7.994 · 覆盖 100.0%
+        <br>命中 下载 · 归档 · 档下</small></div></div><div class="panel"><h3>双语 · D06</h3><small>@archive · @download</small><div class="hit"><strong>D06 / 归档下载</strong>
+        <p>通过月报页下载归档文件，保存期为三十天。</p><small>BM25 6.049 · 覆盖 100.0%
+        <br>命中 @archive · @download</small></div></div></div></details><details class="stable ">
+    <summary><code>Q11</code><div><strong>队列暂停</strong>
+    <small>Drift · owner · 2026-06-01</small></div><code class="path">D11 → D11</code>
+    <mark>保持正确</mark></summary>
+    <div class="meta">预期 D11 · 可见 20 篇
+    <small>　排除 产品 2 / 角色 0 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · D11</h3><small>列暂 · 暂停 · 队列</small><div class="hit"><strong>D11 / 队列暂停</strong>
+        <p>在任务列表选择暂停。队列中已运行的任务会继续。</p><small>BM25 8.688 · 覆盖 100.0%
+        <br>命中 列暂 · 暂停 · 队列</small></div></div><div class="panel"><h3>双语 · D11</h3><small>@pause · @queue</small><div class="hit"><strong>D11 / 队列暂停</strong>
+        <p>在任务列表选择暂停。队列中已运行的任务会继续。</p><small>BM25 6.450 · 覆盖 100.0%
+        <br>命中 @pause · @queue</small></div></div></div></details><details class="stable ">
+    <summary><code>Q12</code><div><strong>Change timezone settings</strong>
+    <small>Drift · viewer · 2026-06-01</small></div><code class="path">D12 → D12</code>
+    <mark>保持正确</mark></summary>
+    <div class="meta">预期 D12 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · D12</h3><small>change · settings · timezone</small><div class="hit"><strong>D12 / Timezone settings</strong>
+        <p>Change the timezone in workspace settings. Existing exports keep their original timestamps.</p><small>BM25 9.253 · 覆盖 100.0%
+        <br>命中 change · settings · timezone</small></div></div><div class="panel"><h3>双语 · D12</h3><small>@timezone · change · settings</small><div class="hit"><strong>D12 / Timezone settings</strong>
+        <p>Change the timezone in workspace settings. Existing exports keep their original timestamps.</p><small>BM25 8.118 · 覆盖 100.0%
+        <br>命中 @timezone · change · settings</small></div><div class="hit"><strong>D04 / 定时巡检</strong>
+        <p>巡检页可设置定时任务，按工作区时区运行。</p><small>BM25 1.633 · 覆盖 33.3%
+        <br>命中 @timezone</small></div></div></div></details><details class="stable ">
+    <summary><code>Q13</code><div><strong>设备分组</strong>
+    <small>Drift · viewer · 2026-06-01</small></div><code class="path">D13 → D13</code>
+    <mark>保持正确</mark></summary>
+    <div class="meta">预期 D13 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · D13</h3><small>分组 · 备分 · 设备</small><div class="hit"><strong>D13 / 设备分组</strong>
+        <p>设备可加入多个分组，列表按分组名称排序。</p><small>BM25 6.600 · 覆盖 100.0%
+        <br>命中 分组 · 备分 · 设备</small></div><div class="hit"><strong>D19 / 重命名设备</strong>
+        <p>在设备详情中编辑名称。重命名不影响历史记录。</p><small>BM25 1.022 · 覆盖 33.3%
+        <br>命中 设备</small></div><div class="hit"><strong>D02 / 导出日志 · 新版</strong>
+        <p>在事件中心选中设备，导出格式为 JSONL。</p><small>BM25 0.798 · 覆盖 33.3%
+        <br>命中 设备</small></div></div><div class="panel"><h3>双语 · D13</h3><small>@device · @group</small><div class="hit"><strong>D13 / 设备分组</strong>
+        <p>设备可加入多个分组，列表按分组名称排序。</p><small>BM25 4.487 · 覆盖 100.0%
+        <br>命中 @device · @group</small></div><div class="hit"><strong>D07 / Device labels</strong>
+        <p>Apply up to eight labels to a device from Inventory.</p><small>BM25 1.042 · 覆盖 50.0%
+        <br>命中 @device</small></div><div class="hit"><strong>D19 / 重命名设备</strong>
+        <p>在设备详情中编辑名称。重命名不影响历史记录。</p><small>BM25 0.912 · 覆盖 50.0%
+        <br>命中 @device</small></div></div></div></details><details class="stable ">
+    <summary><code>Q14</code><div><strong>How many days of battery history?</strong>
+    <small>Drift · viewer · 2026-06-01</small></div><code class="path">D14 → D14</code>
+    <mark>保持正确</mark></summary>
+    <div class="meta">预期 D14 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · D14</h3><small>battery · days · history · many</small><div class="hit"><strong>D14 / Battery history</strong>
+        <p>Battery history is retained for fourteen days.</p><small>BM25 10.421 · 覆盖 75.0%
+        <br>命中 battery · days · history</small></div></div><div class="panel"><h3>双语 · D14</h3><small>@battery · @history · days · many</small><div class="hit"><strong>D14 / Battery history</strong>
+        <p>Battery history is retained for fourteen days.</p><small>BM25 9.298 · 覆盖 75.0%
+        <br>命中 @battery · @history · days</small></div><div class="hit"><strong>D19 / 重命名设备</strong>
+        <p>在设备详情中编辑名称。重命名不影响历史记录。</p><small>BM25 1.682 · 覆盖 25.0%
+        <br>命中 @history</small></div></div></div></details><details class="stable ">
+    <summary><code>Q15</code><div><strong>同步状态</strong>
+    <small>Drift · viewer · 2026-06-01</small></div><code class="path">D15 → D15</code>
+    <mark>保持正确</mark></summary>
+    <div class="meta">预期 D15 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · D15</h3><small>同步 · 步状 · 状态</small><div class="hit"><strong>D15 / 同步状态</strong>
+        <p>设备页显示最后一次同步的时间及状态。</p><small>BM25 8.008 · 覆盖 100.0%
+        <br>命中 同步 · 步状 · 状态</small></div></div><div class="panel"><h3>双语 · D15</h3><small>同步 · 步状 · 状态</small><div class="hit"><strong>D15 / 同步状态</strong>
+        <p>设备页显示最后一次同步的时间及状态。</p><small>BM25 7.687 · 覆盖 100.0%
+        <br>命中 同步 · 步状 · 状态</small></div></div></div></details><details class="stable pair">
+    <summary><code>Q16</code><div><strong>audit retention</strong>
+    <small>Drift · owner · 2026-06-01 · 配对 audit</small></div><code class="path">D16 → D16</code>
+    <mark>保持正确</mark></summary>
+    <div class="meta">预期 D16 · 可见 20 篇
+    <small>　排除 产品 2 / 角色 0 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · D16</h3><small>audit · retention</small><div class="hit"><strong>D16 / Audit retention</strong>
+        <p>Audit records are retained for ninety days.</p><small>BM25 7.669 · 覆盖 100.0%
+        <br>命中 audit · retention</small></div></div><div class="panel"><h3>双语 · D16</h3><small>@audit · @retention</small><div class="hit"><strong>D16 / Audit retention</strong>
+        <p>Audit records are retained for ninety days.</p><small>BM25 7.442 · 覆盖 100.0%
+        <br>命中 @audit · @retention</small></div></div></div></details><details class="stable ">
+    <summary><code>Q17</code><div><strong>创建故障工单</strong>
+    <small>Drift · viewer · 2026-06-01</small></div><code class="path">D17 → D17</code>
+    <mark>保持正确</mark></summary>
+    <div class="meta">预期 D17 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · D17</h3><small>创建 · 工单 · 建故 · 故障 · 障工</small><div class="hit"><strong>D17 / 故障工单</strong>
+        <p>选择故障详情中的创建工单，附上设备编号。</p><small>BM25 10.098 · 覆盖 80.0%
+        <br>命中 创建 · 工单 · 故障 · 障工</small></div></div><div class="panel"><h3>双语 · D17</h3><small>@ticket · 创建 · 建故 · 故障</small><div class="hit"><strong>D17 / 故障工单</strong>
+        <p>选择故障详情中的创建工单，附上设备编号。</p><small>BM25 8.220 · 覆盖 75.0%
+        <br>命中 @ticket · 创建 · 故障</small></div></div></div></details><details class="stable ">
+    <summary><code>Q18</code><div><strong>Is dashboard sharing limited to members?</strong>
+    <small>Drift · viewer · 2026-06-01</small></div><code class="path">D18 → D18</code>
+    <mark>保持正确</mark></summary>
+    <div class="meta">预期 D18 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · D18</h3><small>dashboard · limited · members · sharing</small><div class="hit"><strong>D18 / Dashboard sharing</strong>
+        <p>Dashboard sharing is limited to members of this workspace.</p><small>BM25 13.020 · 覆盖 100.0%
+        <br>命中 dashboard · limited · members · sharing</small></div></div><div class="panel"><h3>双语 · D18</h3><small>@dashboard · @sharing · limited · members</small><div class="hit"><strong>D18 / Dashboard sharing</strong>
+        <p>Dashboard sharing is limited to members of this workspace.</p><small>BM25 12.549 · 覆盖 100.0%
+        <br>命中 @dashboard · @sharing · limited · members</small></div></div></div></details><details class="stable ">
+    <summary><code>Q19</code><div><strong>重命名设备影响历史记录吗</strong>
+    <small>Drift · viewer · 2026-06-01</small></div><code class="path">D19 → D19</code>
+    <mark>保持正确</mark></summary>
+    <div class="meta">预期 D19 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · D19</h3><small>历史 · 史记 · 名设 · 命名 · 响历 · 备影 · 录吗 · 影响 · 记录 · 设备 · 重命</small><div class="hit"><strong>D19 / 重命名设备</strong>
+        <p>在设备详情中编辑名称。重命名不影响历史记录。</p><small>BM25 18.332 · 覆盖 81.8%
+        <br>命中 历史 · 史记 · 名设 · 命名 · 响历 · 影响 · 记录 · 设备 · 重命</small></div><div class="hit"><strong>D13 / 设备分组</strong>
+        <p>设备可加入多个分组，列表按分组名称排序。</p><small>BM25 1.075 · 覆盖 9.1%
+        <br>命中 设备</small></div><div class="hit"><strong>D02 / 导出日志 · 新版</strong>
+        <p>在事件中心选中设备，导出格式为 JSONL。</p><small>BM25 0.798 · 覆盖 9.1%
+        <br>命中 设备</small></div></div><div class="panel"><h3>双语 · D19</h3><small>@device · @history · @rename · 录吗 · 影响 · 记录</small><div class="hit"><strong>D19 / 重命名设备</strong>
+        <p>在设备详情中编辑名称。重命名不影响历史记录。</p><small>BM25 9.945 · 覆盖 83.3%
+        <br>命中 @device · @history · @rename · 影响 · 记录</small></div><div class="hit"><strong>D14 / Battery history</strong>
+        <p>Battery history is retained for fourteen days.</p><small>BM25 2.828 · 覆盖 16.7%
+        <br>命中 @history</small></div><div class="hit"><strong>D07 / Device labels</strong>
+        <p>Apply up to eight labels to a device from Inventory.</p><small>BM25 1.042 · 覆盖 16.7%
+        <br>命中 @device</small></div></div></div></details><details class="stable pair">
+    <summary><code>Q21</code><div><strong>transfer workspace</strong>
+    <small>Drift · viewer · 2026-06-01 · 配对 role</small></div><code class="path">拒答 → 拒答</code>
+    <mark>保持正确</mark></summary>
+    <div class="meta">预期 拒答 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · 拒答</h3><small>transfer · workspace</small><div class="hit"><strong>D18 / Dashboard sharing</strong>
+        <p>Dashboard sharing is limited to members of this workspace.</p><small>BM25 2.223 · 覆盖 50.0%
+        <br>命中 workspace</small></div><div class="hit"><strong>D12 / Timezone settings</strong>
+        <p>Change the timezone in workspace settings. Existing exports keep their original timestamps.</p><small>BM25 1.961 · 覆盖 50.0%
+        <br>命中 workspace</small></div></div><div class="panel"><h3>双语 · 拒答</h3><small>@transfer · @workspace</small><div class="hit"><strong>D18 / Dashboard sharing</strong>
+        <p>Dashboard sharing is limited to members of this workspace.</p><small>BM25 1.724 · 覆盖 50.0%
+        <br>命中 @workspace</small></div><div class="hit"><strong>D12 / Timezone settings</strong>
+        <p>Change the timezone in workspace settings. Existing exports keep their original timestamps.</p><small>BM25 1.499 · 覆盖 50.0%
+        <br>命中 @workspace</small></div><div class="hit"><strong>D04 / 定时巡检</strong>
+        <p>巡检页可设置定时任务，按工作区时区运行。</p><small>BM25 1.326 · 覆盖 50.0%
+        <br>命中 @workspace</small></div></div></div></details><details class="stable pair">
+    <summary><code>Q22</code><div><strong>定时巡检</strong>
+    <small>Loom · viewer · 2026-06-01 · 配对 product</small></div><code class="path">拒答 → 拒答</code>
+    <mark>保持正确</mark></summary>
+    <div class="meta">预期 拒答 · 可见 2 篇
+    <small>　排除 产品 22 / 角色 0 / 已到期 0 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · 拒答</h3><small>定时 · 巡检 · 时巡</small><div>无词项匹配</div></div><div class="panel"><h3>双语 · 拒答</h3><small>定时 · 巡检 · 时巡</small><div>无词项匹配</div></div></div></details><details class="stable pair">
+    <summary><code>Q23</code><div><strong>offline alerts</strong>
+    <small>Drift · viewer · 2026-05-31 · 配对 future</small></div><code class="path">拒答 → 拒答</code>
+    <mark>保持正确</mark></summary>
+    <div class="meta">预期 拒答 · 可见 13 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 1</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · 拒答</h3><small>alerts · offline</small><div>无词项匹配</div></div><div class="panel"><h3>双语 · 拒答</h3><small>@alert · @offline</small><div>无词项匹配</div></div></div></details><details class="stable pair">
+    <summary><code>Q24</code><div><strong>归档下载</strong>
+    <small>Drift · viewer · 2026-05-01 · 配对 expiry</small></div><code class="path">拒答 → 拒答</code>
+    <mark>保持正确</mark></summary>
+    <div class="meta">预期 拒答 · 可见 13 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 1</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · 拒答</h3><small>下载 · 归档 · 档下</small><div>无词项匹配</div></div><div class="panel"><h3>双语 · 拒答</h3><small>@archive · @download</small><div>无词项匹配</div></div></div></details><details class="stable pair">
+    <summary><code>Q25</code><div><strong>audit retention</strong>
+    <small>Drift · viewer · 2026-06-01 · 配对 audit</small></div><code class="path">拒答 → 拒答</code>
+    <mark>保持正确</mark></summary>
+    <div class="meta">预期 拒答 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · 拒答</h3><small>audit · retention</small><div>无词项匹配</div></div><div class="panel"><h3>双语 · 拒答</h3><small>@audit · @retention</small><div>无词项匹配</div></div></div></details><details class="stable ">
+    <summary><code>Q26</code><div><strong>设备退役</strong>
+    <small>Drift · viewer · 2026-06-01</small></div><code class="path">拒答 → 拒答</code>
+    <mark>保持正确</mark></summary>
+    <div class="meta">预期 拒答 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · 拒答</h3><small>备退 · 设备 · 退役</small><div class="hit"><strong>D13 / 设备分组</strong>
+        <p>设备可加入多个分组，列表按分组名称排序。</p><small>BM25 1.075 · 覆盖 33.3%
+        <br>命中 设备</small></div><div class="hit"><strong>D19 / 重命名设备</strong>
+        <p>在设备详情中编辑名称。重命名不影响历史记录。</p><small>BM25 1.022 · 覆盖 33.3%
+        <br>命中 设备</small></div><div class="hit"><strong>D02 / 导出日志 · 新版</strong>
+        <p>在事件中心选中设备，导出格式为 JSONL。</p><small>BM25 0.798 · 覆盖 33.3%
+        <br>命中 设备</small></div></div><div class="panel"><h3>双语 · 拒答</h3><small>@device · 退役</small><div class="hit"><strong>D07 / Device labels</strong>
+        <p>Apply up to eight labels to a device from Inventory.</p><small>BM25 1.042 · 覆盖 50.0%
+        <br>命中 @device</small></div><div class="hit"><strong>D13 / 设备分组</strong>
+        <p>设备可加入多个分组，列表按分组名称排序。</p><small>BM25 0.931 · 覆盖 50.0%
+        <br>命中 @device</small></div><div class="hit"><strong>D19 / 重命名设备</strong>
+        <p>在设备详情中编辑名称。重命名不影响历史记录。</p><small>BM25 0.912 · 覆盖 50.0%
+        <br>命中 @device</small></div></div></div></details><details class="stable ">
+    <summary><code>Q27</code><div><strong>灯光亮度</strong>
+    <small>Drift · viewer · 2026-06-01</small></div><code class="path">拒答 → 拒答</code>
+    <mark>保持正确</mark></summary>
+    <div class="meta">预期 拒答 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · 拒答</h3><small>亮度 · 光亮 · 灯光</small><div>无词项匹配</div></div><div class="panel"><h3>双语 · 拒答</h3><small>亮度 · 光亮 · 灯光</small><div>无词项匹配</div></div></div></details><details class="stable ">
+    <summary><code>Q29</code><div><strong>battery replacement price</strong>
+    <small>Drift · viewer · 2026-06-01</small></div><code class="path">拒答 → 拒答</code>
+    <mark>保持正确</mark></summary>
+    <div class="meta">预期 拒答 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · 拒答</h3><small>battery · price · replacement</small><div class="hit"><strong>D14 / Battery history</strong>
+        <p>Battery history is retained for fourteen days.</p><small>BM25 3.733 · 覆盖 33.3%
+        <br>命中 battery</small></div></div><div class="panel"><h3>双语 · 拒答</h3><small>@battery · price · replacement</small><div class="hit"><strong>D14 / Battery history</strong>
+        <p>Battery history is retained for fourteen days.</p><small>BM25 3.635 · 覆盖 33.3%
+        <br>命中 @battery</small></div></div></div></details><details class="stable ">
+    <summary><code>Q30</code><div><strong>换绑邮箱</strong>
+    <small>Drift · viewer · 2026-06-01</small></div><code class="path">拒答 → 拒答</code>
+    <mark>保持正确</mark></summary>
+    <div class="meta">预期 拒答 · 可见 14 篇
+    <small>　排除 产品 2 / 角色 6 / 已到期 2 / 未生效 0</small></div>
+    <div class="sides"><div class="panel"><h3>原词 · 拒答</h3><small>换绑 · 绑邮 · 邮箱</small><div>无词项匹配</div></div><div class="panel"><h3>双语 · 拒答</h3><small>换绑 · 绑邮 · 邮箱</small><div>无词项匹配</div></div></div></details>
+    <footer>覆盖率按命中的不同查询词数计算。词项相符仍可能缺少答案，请核对原文。</footer></main>
+    <script>
+const cards = [...document.querySelectorAll("details")];
+let kind = "all";
+const field = document.querySelector("input");
+function filter(){
+  let count = 0;
+  for(const card of cards){
+    const matches = kind==="all" || card.classList.contains(kind);
+    card.hidden = !matches || !card.textContent.toLowerCase().includes(field.value.toLowerCase().trim());
+    if(!card.hidden) count++;
+  }
+  document.getElementById("count").textContent = count + " 条";
+}
+document.querySelectorAll("button").forEach(button=>button.onclick=()=>{
+  kind=button.dataset.kind;
+  document.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", String(b===button)));
+  filter();
+});
+field.oninput = filter;
+filter();
+</script></html>

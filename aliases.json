@@ -1,0 +1,132 @@
+{
+  "export": [
+    "export",
+    "导出"
+  ],
+  "log": [
+    "logs",
+    "log",
+    "日志"
+  ],
+  "transfer": [
+    "transfer",
+    "移交"
+  ],
+  "workspace": [
+    "workspace",
+    "工作区"
+  ],
+  "offline": [
+    "offline",
+    "离线"
+  ],
+  "alert": [
+    "alerts",
+    "alert",
+    "提醒"
+  ],
+  "device": [
+    "device",
+    "devices",
+    "设备"
+  ],
+  "label": [
+    "label",
+    "labels",
+    "标签"
+  ],
+  "mute": [
+    "mute",
+    "静音"
+  ],
+  "notification": [
+    "notification",
+    "notifications",
+    "通知"
+  ],
+  "unsubscribe": [
+    "unsubscribe",
+    "退订"
+  ],
+  "digest": [
+    "weekly digest",
+    "周报",
+    "每周摘要"
+  ],
+  "sensor": [
+    "sensor",
+    "传感器"
+  ],
+  "calibration": [
+    "calibration",
+    "校准"
+  ],
+  "gateway": [
+    "gateway",
+    "网关"
+  ],
+  "reset": [
+    "reset",
+    "复位"
+  ],
+  "battery": [
+    "battery",
+    "电池"
+  ],
+  "group": [
+    "group",
+    "分组"
+  ],
+  "audit": [
+    "audit",
+    "审计"
+  ],
+  "retention": [
+    "retention",
+    "保留期"
+  ],
+  "archive": [
+    "archive",
+    "归档"
+  ],
+  "download": [
+    "download",
+    "下载"
+  ],
+  "pause": [
+    "pause",
+    "暂停"
+  ],
+  "queue": [
+    "queue",
+    "队列"
+  ],
+  "history": [
+    "history",
+    "历史"
+  ],
+  "report": [
+    "report",
+    "报告"
+  ],
+  "ticket": [
+    "ticket",
+    "工单"
+  ],
+  "dashboard": [
+    "dashboard",
+    "看板"
+  ],
+  "sharing": [
+    "sharing",
+    "共享"
+  ],
+  "timezone": [
+    "timezone",
+    "时区"
+  ],
+  "rename": [
+    "rename",
+    "重命名"
+  ]
+}

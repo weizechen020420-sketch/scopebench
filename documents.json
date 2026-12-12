@@ -1,0 +1,284 @@
+[
+  {
+    "id": "D01",
+    "product": "Drift",
+    "start": "2025-01-01",
+    "end": "2026-04-01",
+    "roles": [
+      "owner",
+      "viewer"
+    ],
+    "title": "导出日志 · 旧版",
+    "body": "在设备页选择日志，然后导出 CSV。"
+  },
+  {
+    "id": "D02",
+    "product": "Drift",
+    "start": "2026-04-01",
+    "end": null,
+    "roles": [
+      "owner",
+      "viewer"
+    ],
+    "title": "导出日志 · 新版",
+    "body": "在事件中心选中设备，导出格式为 JSONL。"
+  },
+  {
+    "id": "D03",
+    "product": "Drift",
+    "start": "2025-01-01",
+    "end": null,
+    "roles": [
+      "owner"
+    ],
+    "title": "移交工作区",
+    "body": "工作区设置中选择移交，接收人需在一天内确认。"
+  },
+  {
+    "id": "D04",
+    "product": "Drift",
+    "start": "2025-01-01",
+    "end": null,
+    "roles": [
+      "owner",
+      "viewer"
+    ],
+    "title": "定时巡检",
+    "body": "巡检页可设置定时任务，按工作区时区运行。"
+  },
+  {
+    "id": "D05",
+    "product": "Drift",
+    "start": "2026-06-01",
+    "end": null,
+    "roles": [
+      "owner",
+      "viewer"
+    ],
+    "title": "离线提醒",
+    "body": "设备离线超过十分钟，系统向值班组发送提醒。"
+  },
+  {
+    "id": "D06",
+    "product": "Drift",
+    "start": "2025-01-01",
+    "end": "2026-05-01",
+    "roles": [
+      "owner",
+      "viewer"
+    ],
+    "title": "归档下载",
+    "body": "通过月报页下载归档文件，保存期为三十天。"
+  },
+  {
+    "id": "D07",
+    "product": "Drift",
+    "start": "2025-01-01",
+    "end": null,
+    "roles": [
+      "owner",
+      "viewer"
+    ],
+    "title": "Device labels",
+    "body": "Apply up to eight labels to a device from Inventory."
+  },
+  {
+    "id": "D08",
+    "product": "Drift",
+    "start": "2025-01-01",
+    "end": null,
+    "roles": [
+      "owner",
+      "viewer"
+    ],
+    "title": "Mute notifications",
+    "body": "Choose one hour or one day in the notification tray."
+  },
+  {
+    "id": "D09",
+    "product": "Drift",
+    "start": "2025-01-01",
+    "end": null,
+    "roles": [
+      "owner",
+      "viewer"
+    ],
+    "title": "退订周报",
+    "body": "在个人偏好中关闭每周摘要，退订在下个周期生效。"
+  },
+  {
+    "id": "D10",
+    "product": "Drift",
+    "start": "2025-01-01",
+    "end": null,
+    "roles": [
+      "owner",
+      "viewer"
+    ],
+    "title": "Sensor calibration",
+    "body": "A calibration report lists the reference and observed readings for each sensor."
+  },
+  {
+    "id": "D11",
+    "product": "Drift",
+    "start": "2025-01-01",
+    "end": null,
+    "roles": [
+      "owner"
+    ],
+    "title": "队列暂停",
+    "body": "在任务列表选择暂停。队列中已运行的任务会继续。"
+  },
+  {
+    "id": "D12",
+    "product": "Drift",
+    "start": "2025-01-01",
+    "end": null,
+    "roles": [
+      "owner",
+      "viewer"
+    ],
+    "title": "Timezone settings",
+    "body": "Change the timezone in workspace settings. Existing exports keep their original timestamps."
+  },
+  {
+    "id": "D13",
+    "product": "Drift",
+    "start": "2025-01-01",
+    "end": null,
+    "roles": [
+      "owner",
+      "viewer"
+    ],
+    "title": "设备分组",
+    "body": "设备可加入多个分组，列表按分组名称排序。"
+  },
+  {
+    "id": "D14",
+    "product": "Drift",
+    "start": "2025-01-01",
+    "end": null,
+    "roles": [
+      "owner",
+      "viewer"
+    ],
+    "title": "Battery history",
+    "body": "Battery history is retained for fourteen days."
+  },
+  {
+    "id": "D15",
+    "product": "Drift",
+    "start": "2025-01-01",
+    "end": null,
+    "roles": [
+      "owner",
+      "viewer"
+    ],
+    "title": "同步状态",
+    "body": "设备页显示最后一次同步的时间及状态。"
+  },
+  {
+    "id": "D16",
+    "product": "Drift",
+    "start": "2025-01-01",
+    "end": null,
+    "roles": [
+      "owner"
+    ],
+    "title": "Audit retention",
+    "body": "Audit records are retained for ninety days."
+  },
+  {
+    "id": "D17",
+    "product": "Drift",
+    "start": "2025-01-01",
+    "end": null,
+    "roles": [
+      "owner",
+      "viewer"
+    ],
+    "title": "故障工单",
+    "body": "选择故障详情中的创建工单，附上设备编号。"
+  },
+  {
+    "id": "D18",
+    "product": "Drift",
+    "start": "2025-01-01",
+    "end": null,
+    "roles": [
+      "owner",
+      "viewer"
+    ],
+    "title": "Dashboard sharing",
+    "body": "Dashboard sharing is limited to members of this workspace."
+  },
+  {
+    "id": "D19",
+    "product": "Drift",
+    "start": "2025-01-01",
+    "end": null,
+    "roles": [
+      "owner",
+      "viewer"
+    ],
+    "title": "重命名设备",
+    "body": "在设备详情中编辑名称。重命名不影响历史记录。"
+  },
+  {
+    "id": "D20",
+    "product": "Drift",
+    "start": "2025-01-01",
+    "end": null,
+    "roles": [
+      "owner"
+    ],
+    "title": "Gateway reset",
+    "body": "Reset a gateway from its maintenance tab. Existing labels are kept."
+  },
+  {
+    "id": "D21",
+    "product": "Drift",
+    "start": "2025-01-01",
+    "end": null,
+    "roles": [
+      "owner"
+    ],
+    "title": "Invoice history",
+    "body": "Invoices are grouped by month. Download a copy in Billing."
+  },
+  {
+    "id": "D22",
+    "product": "Drift",
+    "start": "2025-01-01",
+    "end": null,
+    "roles": [
+      "owner"
+    ],
+    "title": "费用通知",
+    "body": "设置月度费用上限提醒，账单金额不会自动扣减。"
+  },
+  {
+    "id": "L01",
+    "product": "Loom",
+    "start": "2025-01-01",
+    "end": null,
+    "roles": [
+      "owner",
+      "viewer"
+    ],
+    "title": "导出日志",
+    "body": "通过工作区历史页导出 TSV 文件。"
+  },
+  {
+    "id": "L02",
+    "product": "Loom",
+    "start": "2025-01-01",
+    "end": null,
+    "roles": [
+      "owner",
+      "viewer"
+    ],
+    "title": "设备退役",
+    "body": "设备退役后保留最近一次事件记录。"
+  }
+]

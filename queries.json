@@ -1,0 +1,294 @@
+[
+  {
+    "id": "Q01",
+    "text": "How do I export logs?",
+    "gold": [
+      "D01"
+    ],
+    "role": "viewer",
+    "as_of": "2026-03-31",
+    "product": "Drift",
+    "pair": "version"
+  },
+  {
+    "id": "Q02",
+    "text": "How do I export logs?",
+    "gold": [
+      "D02"
+    ],
+    "role": "viewer",
+    "as_of": "2026-04-01",
+    "product": "Drift",
+    "pair": "version"
+  },
+  {
+    "id": "Q03",
+    "text": "transfer workspace",
+    "gold": [
+      "D03"
+    ],
+    "role": "owner",
+    "as_of": "2026-06-01",
+    "product": "Drift",
+    "pair": "role"
+  },
+  {
+    "id": "Q04",
+    "text": "定时巡检",
+    "gold": [
+      "D04"
+    ],
+    "role": "viewer",
+    "as_of": "2026-06-01",
+    "product": "Drift",
+    "pair": "product"
+  },
+  {
+    "id": "Q05",
+    "text": "offline alerts",
+    "gold": [
+      "D05"
+    ],
+    "role": "viewer",
+    "as_of": "2026-06-01",
+    "product": "Drift",
+    "pair": "future"
+  },
+  {
+    "id": "Q06",
+    "text": "归档下载",
+    "gold": [
+      "D06"
+    ],
+    "role": "viewer",
+    "as_of": "2026-04-30",
+    "product": "Drift",
+    "pair": "expiry"
+  },
+  {
+    "id": "Q07",
+    "text": "设备标签",
+    "gold": [
+      "D07"
+    ],
+    "role": "viewer",
+    "as_of": "2026-06-01",
+    "product": "Drift"
+  },
+  {
+    "id": "Q08",
+    "text": "静音通知",
+    "gold": [
+      "D08"
+    ],
+    "role": "viewer",
+    "as_of": "2026-06-01",
+    "product": "Drift"
+  },
+  {
+    "id": "Q09",
+    "text": "unsubscribe weekly digest",
+    "gold": [
+      "D09"
+    ],
+    "role": "viewer",
+    "as_of": "2026-06-01",
+    "product": "Drift"
+  },
+  {
+    "id": "Q10",
+    "text": "传感器校准",
+    "gold": [
+      "D10"
+    ],
+    "role": "viewer",
+    "as_of": "2026-06-01",
+    "product": "Drift"
+  },
+  {
+    "id": "Q11",
+    "text": "队列暂停",
+    "gold": [
+      "D11"
+    ],
+    "role": "owner",
+    "as_of": "2026-06-01",
+    "product": "Drift"
+  },
+  {
+    "id": "Q12",
+    "text": "Change timezone settings",
+    "gold": [
+      "D12"
+    ],
+    "role": "viewer",
+    "as_of": "2026-06-01",
+    "product": "Drift"
+  },
+  {
+    "id": "Q13",
+    "text": "设备分组",
+    "gold": [
+      "D13"
+    ],
+    "role": "viewer",
+    "as_of": "2026-06-01",
+    "product": "Drift"
+  },
+  {
+    "id": "Q14",
+    "text": "How many days of battery history?",
+    "gold": [
+      "D14"
+    ],
+    "role": "viewer",
+    "as_of": "2026-06-01",
+    "product": "Drift"
+  },
+  {
+    "id": "Q15",
+    "text": "同步状态",
+    "gold": [
+      "D15"
+    ],
+    "role": "viewer",
+    "as_of": "2026-06-01",
+    "product": "Drift"
+  },
+  {
+    "id": "Q16",
+    "text": "audit retention",
+    "gold": [
+      "D16"
+    ],
+    "role": "owner",
+    "as_of": "2026-06-01",
+    "product": "Drift",
+    "pair": "audit"
+  },
+  {
+    "id": "Q17",
+    "text": "创建故障工单",
+    "gold": [
+      "D17"
+    ],
+    "role": "viewer",
+    "as_of": "2026-06-01",
+    "product": "Drift"
+  },
+  {
+    "id": "Q18",
+    "text": "Is dashboard sharing limited to members?",
+    "gold": [
+      "D18"
+    ],
+    "role": "viewer",
+    "as_of": "2026-06-01",
+    "product": "Drift"
+  },
+  {
+    "id": "Q19",
+    "text": "重命名设备影响历史记录吗",
+    "gold": [
+      "D19"
+    ],
+    "role": "viewer",
+    "as_of": "2026-06-01",
+    "product": "Drift"
+  },
+  {
+    "id": "Q20",
+    "text": "网关复位",
+    "gold": [
+      "D20"
+    ],
+    "role": "owner",
+    "as_of": "2026-06-01",
+    "product": "Drift"
+  },
+  {
+    "id": "Q21",
+    "text": "transfer workspace",
+    "gold": [],
+    "role": "viewer",
+    "as_of": "2026-06-01",
+    "product": "Drift",
+    "pair": "role"
+  },
+  {
+    "id": "Q22",
+    "text": "定时巡检",
+    "gold": [],
+    "role": "viewer",
+    "as_of": "2026-06-01",
+    "product": "Loom",
+    "pair": "product"
+  },
+  {
+    "id": "Q23",
+    "text": "offline alerts",
+    "gold": [],
+    "role": "viewer",
+    "as_of": "2026-05-31",
+    "product": "Drift",
+    "pair": "future"
+  },
+  {
+    "id": "Q24",
+    "text": "归档下载",
+    "gold": [],
+    "role": "viewer",
+    "as_of": "2026-05-01",
+    "product": "Drift",
+    "pair": "expiry"
+  },
+  {
+    "id": "Q25",
+    "text": "audit retention",
+    "gold": [],
+    "role": "viewer",
+    "as_of": "2026-06-01",
+    "product": "Drift",
+    "pair": "audit"
+  },
+  {
+    "id": "Q26",
+    "text": "设备退役",
+    "gold": [],
+    "role": "viewer",
+    "as_of": "2026-06-01",
+    "product": "Drift"
+  },
+  {
+    "id": "Q27",
+    "text": "灯光亮度",
+    "gold": [],
+    "role": "viewer",
+    "as_of": "2026-06-01",
+    "product": "Drift"
+  },
+  {
+    "id": "Q28",
+    "text": "export logs PDF",
+    "gold": [],
+    "role": "viewer",
+    "as_of": "2026-06-01",
+    "product": "Drift"
+  },
+  {
+    "id": "Q29",
+    "text": "battery replacement price",
+    "gold": [],
+    "role": "viewer",
+    "as_of": "2026-06-01",
+    "product": "Drift"
+  },
+  {
+    "id": "Q30",
+    "text": "换绑邮箱",
+    "gold": [],
+    "role": "viewer",
+    "as_of": "2026-06-01",
+    "product": "Drift"
+  }
+]

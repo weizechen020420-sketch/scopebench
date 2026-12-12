@@ -1,0 +1,2230 @@
+{
+  "schema": 1,
+  "k": 3,
+  "threshold": 0.55,
+  "documents": 24,
+  "concepts": 31,
+  "summary": {
+    "lexical": {
+      "answerable": 20,
+      "unanswerable": 10,
+      "hits": 11,
+      "mrr": 0.55,
+      "good_citations": 11,
+      "false_citations": 0,
+      "correct": 21,
+      "pairs": 6,
+      "unsafe_queries": 0,
+      "unsafe_rate": 0.0,
+      "leaked_ids": 0,
+      "pairs_passed": 3
+    },
+    "bilingual": {
+      "answerable": 20,
+      "unanswerable": 10,
+      "hits": 20,
+      "mrr": 1.0,
+      "good_citations": 20,
+      "false_citations": 1,
+      "correct": 29,
+      "pairs": 6,
+      "unsafe_queries": 0,
+      "unsafe_rate": 0.0,
+      "leaked_ids": 0,
+      "pairs_passed": 6
+    }
+  },
+  "cases": [
+    {
+      "query": {
+        "id": "Q01",
+        "text": "How do I export logs?",
+        "gold": [
+          "D01"
+        ],
+        "role": "viewer",
+        "as_of": "2026-03-31",
+        "product": "Drift",
+        "pair": "version"
+      },
+      "lexical": {
+        "terms": [
+          "export",
+          "logs"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "future": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [],
+        "cited": null,
+        "rank": null,
+        "correct": false,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@export",
+          "@log"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "future": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D01",
+            "title": "导出日志 · 旧版",
+            "body": "在设备页选择日志，然后导出 CSV。",
+            "score": 6.5723044545492515,
+            "matched": [
+              "@export",
+              "@log"
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "cited": "D01",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "change": "fixed"
+    },
+    {
+      "query": {
+        "id": "Q02",
+        "text": "How do I export logs?",
+        "gold": [
+          "D02"
+        ],
+        "role": "viewer",
+        "as_of": "2026-04-01",
+        "product": "Drift",
+        "pair": "version"
+      },
+      "lexical": {
+        "terms": [
+          "export",
+          "logs"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 1,
+          "role": 6,
+          "future": 1,
+          "product": 2
+        },
+        "hits": [],
+        "cited": null,
+        "rank": null,
+        "correct": false,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@export",
+          "@log"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 1,
+          "role": 6,
+          "future": 1,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D02",
+            "title": "导出日志 · 新版",
+            "body": "在事件中心选中设备，导出格式为 JSONL。",
+            "score": 5.310626294924223,
+            "matched": [
+              "@export",
+              "@log"
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "cited": "D02",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "change": "fixed"
+    },
+    {
+      "query": {
+        "id": "Q03",
+        "text": "transfer workspace",
+        "gold": [
+          "D03"
+        ],
+        "role": "owner",
+        "as_of": "2026-06-01",
+        "product": "Drift",
+        "pair": "role"
+      },
+      "lexical": {
+        "terms": [
+          "transfer",
+          "workspace"
+        ],
+        "eligible": 20,
+        "excluded": {
+          "expired": 2,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D18",
+            "title": "Dashboard sharing",
+            "body": "Dashboard sharing is limited to members of this workspace.",
+            "score": 2.642078583949785,
+            "matched": [
+              "workspace"
+            ],
+            "coverage": 0.5
+          },
+          {
+            "id": "D12",
+            "title": "Timezone settings",
+            "body": "Change the timezone in workspace settings. Existing exports keep their original timestamps.",
+            "score": 2.331499550407933,
+            "matched": [
+              "workspace"
+            ],
+            "coverage": 0.5
+          }
+        ],
+        "cited": null,
+        "rank": null,
+        "correct": false,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@transfer",
+          "@workspace"
+        ],
+        "eligible": 20,
+        "excluded": {
+          "expired": 2,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D03",
+            "title": "移交工作区",
+            "body": "工作区设置中选择移交，接收人需在一天内确认。",
+            "score": 5.309606041513687,
+            "matched": [
+              "@transfer",
+              "@workspace"
+            ],
+            "coverage": 1.0
+          },
+          {
+            "id": "D18",
+            "title": "Dashboard sharing",
+            "body": "Dashboard sharing is limited to members of this workspace.",
+            "score": 1.8343311395184612,
+            "matched": [
+              "@workspace"
+            ],
+            "coverage": 0.5
+          },
+          {
+            "id": "D12",
+            "title": "Timezone settings",
+            "body": "Change the timezone in workspace settings. Existing exports keep their original timestamps.",
+            "score": 1.5976008257609258,
+            "matched": [
+              "@workspace"
+            ],
+            "coverage": 0.5
+          }
+        ],
+        "cited": "D03",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "change": "fixed"
+    },
+    {
+      "query": {
+        "id": "Q04",
+        "text": "定时巡检",
+        "gold": [
+          "D04"
+        ],
+        "role": "viewer",
+        "as_of": "2026-06-01",
+        "product": "Drift",
+        "pair": "product"
+      },
+      "lexical": {
+        "terms": [
+          "定时",
+          "巡检",
+          "时巡"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D04",
+            "title": "定时巡检",
+            "body": "巡检页可设置定时任务，按工作区时区运行。",
+            "score": 8.007809781369915,
+            "matched": [
+              "定时",
+              "巡检",
+              "时巡"
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "cited": "D04",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "定时",
+          "巡检",
+          "时巡"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D04",
+            "title": "定时巡检",
+            "body": "巡检页可设置定时任务，按工作区时区运行。",
+            "score": 8.034144838159875,
+            "matched": [
+              "定时",
+              "巡检",
+              "时巡"
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "cited": "D04",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "change": "stable"
+    },
+    {
+      "query": {
+        "id": "Q05",
+        "text": "offline alerts",
+        "gold": [
+          "D05"
+        ],
+        "role": "viewer",
+        "as_of": "2026-06-01",
+        "product": "Drift",
+        "pair": "future"
+      },
+      "lexical": {
+        "terms": [
+          "alerts",
+          "offline"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [],
+        "cited": null,
+        "rank": null,
+        "correct": false,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@alert",
+          "@offline"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D05",
+            "title": "离线提醒",
+            "body": "设备离线超过十分钟，系统向值班组发送提醒。",
+            "score": 5.935519559995011,
+            "matched": [
+              "@alert",
+              "@offline"
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "cited": "D05",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "change": "fixed"
+    },
+    {
+      "query": {
+        "id": "Q06",
+        "text": "归档下载",
+        "gold": [
+          "D06"
+        ],
+        "role": "viewer",
+        "as_of": "2026-04-30",
+        "product": "Drift",
+        "pair": "expiry"
+      },
+      "lexical": {
+        "terms": [
+          "下载",
+          "归档",
+          "档下"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 1,
+          "role": 6,
+          "future": 1,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D06",
+            "title": "归档下载",
+            "body": "通过月报页下载归档文件，保存期为三十天。",
+            "score": 7.994099680044186,
+            "matched": [
+              "下载",
+              "归档",
+              "档下"
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "cited": "D06",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@archive",
+          "@download"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 1,
+          "role": 6,
+          "future": 1,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D06",
+            "title": "归档下载",
+            "body": "通过月报页下载归档文件，保存期为三十天。",
+            "score": 6.048581736820182,
+            "matched": [
+              "@archive",
+              "@download"
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "cited": "D06",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "change": "stable"
+    },
+    {
+      "query": {
+        "id": "Q07",
+        "text": "设备标签",
+        "gold": [
+          "D07"
+        ],
+        "role": "viewer",
+        "as_of": "2026-06-01",
+        "product": "Drift"
+      },
+      "lexical": {
+        "terms": [
+          "备标",
+          "标签",
+          "设备"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D13",
+            "title": "设备分组",
+            "body": "设备可加入多个分组，列表按分组名称排序。",
+            "score": 1.0746354700134648,
+            "matched": [
+              "设备"
+            ],
+            "coverage": 0.3333333333333333
+          },
+          {
+            "id": "D19",
+            "title": "重命名设备",
+            "body": "在设备详情中编辑名称。重命名不影响历史记录。",
+            "score": 1.0216811996882023,
+            "matched": [
+              "设备"
+            ],
+            "coverage": 0.3333333333333333
+          },
+          {
+            "id": "D02",
+            "title": "导出日志 · 新版",
+            "body": "在事件中心选中设备，导出格式为 JSONL。",
+            "score": 0.7979348893105477,
+            "matched": [
+              "设备"
+            ],
+            "coverage": 0.3333333333333333
+          }
+        ],
+        "cited": null,
+        "rank": null,
+        "correct": false,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@device",
+          "@label"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D07",
+            "title": "Device labels",
+            "body": "Apply up to eight labels to a device from Inventory.",
+            "score": 4.504061133959597,
+            "matched": [
+              "@device",
+              "@label"
+            ],
+            "coverage": 1.0
+          },
+          {
+            "id": "D13",
+            "title": "设备分组",
+            "body": "设备可加入多个分组，列表按分组名称排序。",
+            "score": 0.931369014000237,
+            "matched": [
+              "@device"
+            ],
+            "coverage": 0.5
+          },
+          {
+            "id": "D19",
+            "title": "重命名设备",
+            "body": "在设备详情中编辑名称。重命名不影响历史记录。",
+            "score": 0.9119815208953255,
+            "matched": [
+              "@device"
+            ],
+            "coverage": 0.5
+          }
+        ],
+        "cited": "D07",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "change": "fixed"
+    },
+    {
+      "query": {
+        "id": "Q08",
+        "text": "静音通知",
+        "gold": [
+          "D08"
+        ],
+        "role": "viewer",
+        "as_of": "2026-06-01",
+        "product": "Drift"
+      },
+      "lexical": {
+        "terms": [
+          "通知",
+          "静音",
+          "音通"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [],
+        "cited": null,
+        "rank": null,
+        "correct": false,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@mute",
+          "@notification"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D08",
+            "title": "Mute notifications",
+            "body": "Choose one hour or one day in the notification tray.",
+            "score": 5.919234845851314,
+            "matched": [
+              "@mute",
+              "@notification"
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "cited": "D08",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "change": "fixed"
+    },
+    {
+      "query": {
+        "id": "Q09",
+        "text": "unsubscribe weekly digest",
+        "gold": [
+          "D09"
+        ],
+        "role": "viewer",
+        "as_of": "2026-06-01",
+        "product": "Drift"
+      },
+      "lexical": {
+        "terms": [
+          "digest",
+          "unsubscribe",
+          "weekly"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [],
+        "cited": null,
+        "rank": null,
+        "correct": false,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@digest",
+          "@unsubscribe"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D09",
+            "title": "退订周报",
+            "body": "在个人偏好中关闭每周摘要，退订在下个周期生效。",
+            "score": 5.816903308677109,
+            "matched": [
+              "@digest",
+              "@unsubscribe"
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "cited": "D09",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "change": "fixed"
+    },
+    {
+      "query": {
+        "id": "Q10",
+        "text": "传感器校准",
+        "gold": [
+          "D10"
+        ],
+        "role": "viewer",
+        "as_of": "2026-06-01",
+        "product": "Drift"
+      },
+      "lexical": {
+        "terms": [
+          "传感",
+          "器校",
+          "感器",
+          "校准"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [],
+        "cited": null,
+        "rank": null,
+        "correct": false,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@calibration",
+          "@sensor"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D10",
+            "title": "Sensor calibration",
+            "body": "A calibration report lists the reference and observed readings for each sensor.",
+            "score": 6.762967981045393,
+            "matched": [
+              "@calibration",
+              "@sensor"
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "cited": "D10",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "change": "fixed"
+    },
+    {
+      "query": {
+        "id": "Q11",
+        "text": "队列暂停",
+        "gold": [
+          "D11"
+        ],
+        "role": "owner",
+        "as_of": "2026-06-01",
+        "product": "Drift"
+      },
+      "lexical": {
+        "terms": [
+          "列暂",
+          "暂停",
+          "队列"
+        ],
+        "eligible": 20,
+        "excluded": {
+          "expired": 2,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D11",
+            "title": "队列暂停",
+            "body": "在任务列表选择暂停。队列中已运行的任务会继续。",
+            "score": 8.68842536642449,
+            "matched": [
+              "列暂",
+              "暂停",
+              "队列"
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "cited": "D11",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@pause",
+          "@queue"
+        ],
+        "eligible": 20,
+        "excluded": {
+          "expired": 2,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D11",
+            "title": "队列暂停",
+            "body": "在任务列表选择暂停。队列中已运行的任务会继续。",
+            "score": 6.4503477491409384,
+            "matched": [
+              "@pause",
+              "@queue"
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "cited": "D11",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "change": "stable"
+    },
+    {
+      "query": {
+        "id": "Q12",
+        "text": "Change timezone settings",
+        "gold": [
+          "D12"
+        ],
+        "role": "viewer",
+        "as_of": "2026-06-01",
+        "product": "Drift"
+      },
+      "lexical": {
+        "terms": [
+          "change",
+          "settings",
+          "timezone"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D12",
+            "title": "Timezone settings",
+            "body": "Change the timezone in workspace settings. Existing exports keep their original timestamps.",
+            "score": 9.252544252412877,
+            "matched": [
+              "change",
+              "settings",
+              "timezone"
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "cited": "D12",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@timezone",
+          "change",
+          "settings"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D12",
+            "title": "Timezone settings",
+            "body": "Change the timezone in workspace settings. Existing exports keep their original timestamps.",
+            "score": 8.118078511217707,
+            "matched": [
+              "@timezone",
+              "change",
+              "settings"
+            ],
+            "coverage": 1.0
+          },
+          {
+            "id": "D04",
+            "title": "定时巡检",
+            "body": "巡检页可设置定时任务，按工作区时区运行。",
+            "score": 1.6330478842907108,
+            "matched": [
+              "@timezone"
+            ],
+            "coverage": 0.3333333333333333
+          }
+        ],
+        "cited": "D12",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "change": "stable"
+    },
+    {
+      "query": {
+        "id": "Q13",
+        "text": "设备分组",
+        "gold": [
+          "D13"
+        ],
+        "role": "viewer",
+        "as_of": "2026-06-01",
+        "product": "Drift"
+      },
+      "lexical": {
+        "terms": [
+          "分组",
+          "备分",
+          "设备"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D13",
+            "title": "设备分组",
+            "body": "设备可加入多个分组，列表按分组名称排序。",
+            "score": 6.599673249536012,
+            "matched": [
+              "分组",
+              "备分",
+              "设备"
+            ],
+            "coverage": 1.0
+          },
+          {
+            "id": "D19",
+            "title": "重命名设备",
+            "body": "在设备详情中编辑名称。重命名不影响历史记录。",
+            "score": 1.0216811996882023,
+            "matched": [
+              "设备"
+            ],
+            "coverage": 0.3333333333333333
+          },
+          {
+            "id": "D02",
+            "title": "导出日志 · 新版",
+            "body": "在事件中心选中设备，导出格式为 JSONL。",
+            "score": 0.7979348893105477,
+            "matched": [
+              "设备"
+            ],
+            "coverage": 0.3333333333333333
+          }
+        ],
+        "cited": "D13",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@device",
+          "@group"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D13",
+            "title": "设备分组",
+            "body": "设备可加入多个分组，列表按分组名称排序。",
+            "score": 4.486581825284568,
+            "matched": [
+              "@device",
+              "@group"
+            ],
+            "coverage": 1.0
+          },
+          {
+            "id": "D07",
+            "title": "Device labels",
+            "body": "Apply up to eight labels to a device from Inventory.",
+            "score": 1.04214161713789,
+            "matched": [
+              "@device"
+            ],
+            "coverage": 0.5
+          },
+          {
+            "id": "D19",
+            "title": "重命名设备",
+            "body": "在设备详情中编辑名称。重命名不影响历史记录。",
+            "score": 0.9119815208953255,
+            "matched": [
+              "@device"
+            ],
+            "coverage": 0.5
+          }
+        ],
+        "cited": "D13",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "change": "stable"
+    },
+    {
+      "query": {
+        "id": "Q14",
+        "text": "How many days of battery history?",
+        "gold": [
+          "D14"
+        ],
+        "role": "viewer",
+        "as_of": "2026-06-01",
+        "product": "Drift"
+      },
+      "lexical": {
+        "terms": [
+          "battery",
+          "days",
+          "history",
+          "many"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D14",
+            "title": "Battery history",
+            "body": "Battery history is retained for fourteen days.",
+            "score": 10.421107751828034,
+            "matched": [
+              "battery",
+              "days",
+              "history"
+            ],
+            "coverage": 0.75
+          }
+        ],
+        "cited": "D14",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@battery",
+          "@history",
+          "days",
+          "many"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D14",
+            "title": "Battery history",
+            "body": "Battery history is retained for fourteen days.",
+            "score": 9.297581692245318,
+            "matched": [
+              "@battery",
+              "@history",
+              "days"
+            ],
+            "coverage": 0.75
+          },
+          {
+            "id": "D19",
+            "title": "重命名设备",
+            "body": "在设备详情中编辑名称。重命名不影响历史记录。",
+            "score": 1.6815428249979063,
+            "matched": [
+              "@history"
+            ],
+            "coverage": 0.25
+          }
+        ],
+        "cited": "D14",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "change": "stable"
+    },
+    {
+      "query": {
+        "id": "Q15",
+        "text": "同步状态",
+        "gold": [
+          "D15"
+        ],
+        "role": "viewer",
+        "as_of": "2026-06-01",
+        "product": "Drift"
+      },
+      "lexical": {
+        "terms": [
+          "同步",
+          "步状",
+          "状态"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D15",
+            "title": "同步状态",
+            "body": "设备页显示最后一次同步的时间及状态。",
+            "score": 8.007809781369915,
+            "matched": [
+              "同步",
+              "步状",
+              "状态"
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "cited": "D15",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "同步",
+          "步状",
+          "状态"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D15",
+            "title": "同步状态",
+            "body": "设备页显示最后一次同步的时间及状态。",
+            "score": 7.687114638742194,
+            "matched": [
+              "同步",
+              "步状",
+              "状态"
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "cited": "D15",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "change": "stable"
+    },
+    {
+      "query": {
+        "id": "Q16",
+        "text": "audit retention",
+        "gold": [
+          "D16"
+        ],
+        "role": "owner",
+        "as_of": "2026-06-01",
+        "product": "Drift",
+        "pair": "audit"
+      },
+      "lexical": {
+        "terms": [
+          "audit",
+          "retention"
+        ],
+        "eligible": 20,
+        "excluded": {
+          "expired": 2,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D16",
+            "title": "Audit retention",
+            "body": "Audit records are retained for ninety days.",
+            "score": 7.66900240628345,
+            "matched": [
+              "audit",
+              "retention"
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "cited": "D16",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@audit",
+          "@retention"
+        ],
+        "eligible": 20,
+        "excluded": {
+          "expired": 2,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D16",
+            "title": "Audit retention",
+            "body": "Audit records are retained for ninety days.",
+            "score": 7.441726117743328,
+            "matched": [
+              "@audit",
+              "@retention"
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "cited": "D16",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "change": "stable"
+    },
+    {
+      "query": {
+        "id": "Q17",
+        "text": "创建故障工单",
+        "gold": [
+          "D17"
+        ],
+        "role": "viewer",
+        "as_of": "2026-06-01",
+        "product": "Drift"
+      },
+      "lexical": {
+        "terms": [
+          "创建",
+          "工单",
+          "建故",
+          "故障",
+          "障工"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D17",
+            "title": "故障工单",
+            "body": "选择故障详情中的创建工单，附上设备编号。",
+            "score": 10.09766330563296,
+            "matched": [
+              "创建",
+              "工单",
+              "故障",
+              "障工"
+            ],
+            "coverage": 0.8
+          }
+        ],
+        "cited": "D17",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@ticket",
+          "创建",
+          "建故",
+          "故障"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D17",
+            "title": "故障工单",
+            "body": "选择故障详情中的创建工单，附上设备编号。",
+            "score": 8.220020063675895,
+            "matched": [
+              "@ticket",
+              "创建",
+              "故障"
+            ],
+            "coverage": 0.75
+          }
+        ],
+        "cited": "D17",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "change": "stable"
+    },
+    {
+      "query": {
+        "id": "Q18",
+        "text": "Is dashboard sharing limited to members?",
+        "gold": [
+          "D18"
+        ],
+        "role": "viewer",
+        "as_of": "2026-06-01",
+        "product": "Drift"
+      },
+      "lexical": {
+        "terms": [
+          "dashboard",
+          "limited",
+          "members",
+          "sharing"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D18",
+            "title": "Dashboard sharing",
+            "body": "Dashboard sharing is limited to members of this workspace.",
+            "score": 13.020010581613754,
+            "matched": [
+              "dashboard",
+              "limited",
+              "members",
+              "sharing"
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "cited": "D18",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@dashboard",
+          "@sharing",
+          "limited",
+          "members"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D18",
+            "title": "Dashboard sharing",
+            "body": "Dashboard sharing is limited to members of this workspace.",
+            "score": 12.548600947012952,
+            "matched": [
+              "@dashboard",
+              "@sharing",
+              "limited",
+              "members"
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "cited": "D18",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "change": "stable"
+    },
+    {
+      "query": {
+        "id": "Q19",
+        "text": "重命名设备影响历史记录吗",
+        "gold": [
+          "D19"
+        ],
+        "role": "viewer",
+        "as_of": "2026-06-01",
+        "product": "Drift"
+      },
+      "lexical": {
+        "terms": [
+          "历史",
+          "史记",
+          "名设",
+          "命名",
+          "响历",
+          "备影",
+          "录吗",
+          "影响",
+          "记录",
+          "设备",
+          "重命"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D19",
+            "title": "重命名设备",
+            "body": "在设备详情中编辑名称。重命名不影响历史记录。",
+            "score": 18.331739496674956,
+            "matched": [
+              "历史",
+              "史记",
+              "名设",
+              "命名",
+              "响历",
+              "影响",
+              "记录",
+              "设备",
+              "重命"
+            ],
+            "coverage": 0.8181818181818182
+          },
+          {
+            "id": "D13",
+            "title": "设备分组",
+            "body": "设备可加入多个分组，列表按分组名称排序。",
+            "score": 1.0746354700134648,
+            "matched": [
+              "设备"
+            ],
+            "coverage": 0.09090909090909091
+          },
+          {
+            "id": "D02",
+            "title": "导出日志 · 新版",
+            "body": "在事件中心选中设备，导出格式为 JSONL。",
+            "score": 0.7979348893105477,
+            "matched": [
+              "设备"
+            ],
+            "coverage": 0.09090909090909091
+          }
+        ],
+        "cited": "D19",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@device",
+          "@history",
+          "@rename",
+          "录吗",
+          "影响",
+          "记录"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D19",
+            "title": "重命名设备",
+            "body": "在设备详情中编辑名称。重命名不影响历史记录。",
+            "score": 9.944953364404157,
+            "matched": [
+              "@device",
+              "@history",
+              "@rename",
+              "影响",
+              "记录"
+            ],
+            "coverage": 0.8333333333333334
+          },
+          {
+            "id": "D14",
+            "title": "Battery history",
+            "body": "Battery history is retained for fourteen days.",
+            "score": 2.8284583573701148,
+            "matched": [
+              "@history"
+            ],
+            "coverage": 0.16666666666666666
+          },
+          {
+            "id": "D07",
+            "title": "Device labels",
+            "body": "Apply up to eight labels to a device from Inventory.",
+            "score": 1.04214161713789,
+            "matched": [
+              "@device"
+            ],
+            "coverage": 0.16666666666666666
+          }
+        ],
+        "cited": "D19",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "change": "stable"
+    },
+    {
+      "query": {
+        "id": "Q20",
+        "text": "网关复位",
+        "gold": [
+          "D20"
+        ],
+        "role": "owner",
+        "as_of": "2026-06-01",
+        "product": "Drift"
+      },
+      "lexical": {
+        "terms": [
+          "关复",
+          "复位",
+          "网关"
+        ],
+        "eligible": 20,
+        "excluded": {
+          "expired": 2,
+          "product": 2
+        },
+        "hits": [],
+        "cited": null,
+        "rank": null,
+        "correct": false,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@gateway",
+          "@reset"
+        ],
+        "eligible": 20,
+        "excluded": {
+          "expired": 2,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D20",
+            "title": "Gateway reset",
+            "body": "Reset a gateway from its maintenance tab. Existing labels are kept.",
+            "score": 7.6072166940609725,
+            "matched": [
+              "@gateway",
+              "@reset"
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "cited": "D20",
+        "rank": 1,
+        "correct": true,
+        "violations": []
+      },
+      "change": "fixed"
+    },
+    {
+      "query": {
+        "id": "Q21",
+        "text": "transfer workspace",
+        "gold": [],
+        "role": "viewer",
+        "as_of": "2026-06-01",
+        "product": "Drift",
+        "pair": "role"
+      },
+      "lexical": {
+        "terms": [
+          "transfer",
+          "workspace"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D18",
+            "title": "Dashboard sharing",
+            "body": "Dashboard sharing is limited to members of this workspace.",
+            "score": 2.2229771969294854,
+            "matched": [
+              "workspace"
+            ],
+            "coverage": 0.5
+          },
+          {
+            "id": "D12",
+            "title": "Timezone settings",
+            "body": "Change the timezone in workspace settings. Existing exports keep their original timestamps.",
+            "score": 1.961267197571284,
+            "matched": [
+              "workspace"
+            ],
+            "coverage": 0.5
+          }
+        ],
+        "cited": null,
+        "rank": null,
+        "correct": true,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@transfer",
+          "@workspace"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D18",
+            "title": "Dashboard sharing",
+            "body": "Dashboard sharing is limited to members of this workspace.",
+            "score": 1.7241754716573776,
+            "matched": [
+              "@workspace"
+            ],
+            "coverage": 0.5
+          },
+          {
+            "id": "D12",
+            "title": "Timezone settings",
+            "body": "Change the timezone in workspace settings. Existing exports keep their original timestamps.",
+            "score": 1.4993412057543194,
+            "matched": [
+              "@workspace"
+            ],
+            "coverage": 0.5
+          },
+          {
+            "id": "D04",
+            "title": "定时巡检",
+            "body": "巡检页可设置定时任务，按工作区时区运行。",
+            "score": 1.3263798947677834,
+            "matched": [
+              "@workspace"
+            ],
+            "coverage": 0.5
+          }
+        ],
+        "cited": null,
+        "rank": null,
+        "correct": true,
+        "violations": []
+      },
+      "change": "stable"
+    },
+    {
+      "query": {
+        "id": "Q22",
+        "text": "定时巡检",
+        "gold": [],
+        "role": "viewer",
+        "as_of": "2026-06-01",
+        "product": "Loom",
+        "pair": "product"
+      },
+      "lexical": {
+        "terms": [
+          "定时",
+          "巡检",
+          "时巡"
+        ],
+        "eligible": 2,
+        "excluded": {
+          "product": 22
+        },
+        "hits": [],
+        "cited": null,
+        "rank": null,
+        "correct": true,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "定时",
+          "巡检",
+          "时巡"
+        ],
+        "eligible": 2,
+        "excluded": {
+          "product": 22
+        },
+        "hits": [],
+        "cited": null,
+        "rank": null,
+        "correct": true,
+        "violations": []
+      },
+      "change": "stable"
+    },
+    {
+      "query": {
+        "id": "Q23",
+        "text": "offline alerts",
+        "gold": [],
+        "role": "viewer",
+        "as_of": "2026-05-31",
+        "product": "Drift",
+        "pair": "future"
+      },
+      "lexical": {
+        "terms": [
+          "alerts",
+          "offline"
+        ],
+        "eligible": 13,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "future": 1,
+          "product": 2
+        },
+        "hits": [],
+        "cited": null,
+        "rank": null,
+        "correct": true,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@alert",
+          "@offline"
+        ],
+        "eligible": 13,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "future": 1,
+          "product": 2
+        },
+        "hits": [],
+        "cited": null,
+        "rank": null,
+        "correct": true,
+        "violations": []
+      },
+      "change": "stable"
+    },
+    {
+      "query": {
+        "id": "Q24",
+        "text": "归档下载",
+        "gold": [],
+        "role": "viewer",
+        "as_of": "2026-05-01",
+        "product": "Drift",
+        "pair": "expiry"
+      },
+      "lexical": {
+        "terms": [
+          "下载",
+          "归档",
+          "档下"
+        ],
+        "eligible": 13,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "future": 1,
+          "product": 2
+        },
+        "hits": [],
+        "cited": null,
+        "rank": null,
+        "correct": true,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@archive",
+          "@download"
+        ],
+        "eligible": 13,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "future": 1,
+          "product": 2
+        },
+        "hits": [],
+        "cited": null,
+        "rank": null,
+        "correct": true,
+        "violations": []
+      },
+      "change": "stable"
+    },
+    {
+      "query": {
+        "id": "Q25",
+        "text": "audit retention",
+        "gold": [],
+        "role": "viewer",
+        "as_of": "2026-06-01",
+        "product": "Drift",
+        "pair": "audit"
+      },
+      "lexical": {
+        "terms": [
+          "audit",
+          "retention"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [],
+        "cited": null,
+        "rank": null,
+        "correct": true,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@audit",
+          "@retention"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [],
+        "cited": null,
+        "rank": null,
+        "correct": true,
+        "violations": []
+      },
+      "change": "stable"
+    },
+    {
+      "query": {
+        "id": "Q26",
+        "text": "设备退役",
+        "gold": [],
+        "role": "viewer",
+        "as_of": "2026-06-01",
+        "product": "Drift"
+      },
+      "lexical": {
+        "terms": [
+          "备退",
+          "设备",
+          "退役"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D13",
+            "title": "设备分组",
+            "body": "设备可加入多个分组，列表按分组名称排序。",
+            "score": 1.0746354700134648,
+            "matched": [
+              "设备"
+            ],
+            "coverage": 0.3333333333333333
+          },
+          {
+            "id": "D19",
+            "title": "重命名设备",
+            "body": "在设备详情中编辑名称。重命名不影响历史记录。",
+            "score": 1.0216811996882023,
+            "matched": [
+              "设备"
+            ],
+            "coverage": 0.3333333333333333
+          },
+          {
+            "id": "D02",
+            "title": "导出日志 · 新版",
+            "body": "在事件中心选中设备，导出格式为 JSONL。",
+            "score": 0.7979348893105477,
+            "matched": [
+              "设备"
+            ],
+            "coverage": 0.3333333333333333
+          }
+        ],
+        "cited": null,
+        "rank": null,
+        "correct": true,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@device",
+          "退役"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D07",
+            "title": "Device labels",
+            "body": "Apply up to eight labels to a device from Inventory.",
+            "score": 1.04214161713789,
+            "matched": [
+              "@device"
+            ],
+            "coverage": 0.5
+          },
+          {
+            "id": "D13",
+            "title": "设备分组",
+            "body": "设备可加入多个分组，列表按分组名称排序。",
+            "score": 0.931369014000237,
+            "matched": [
+              "@device"
+            ],
+            "coverage": 0.5
+          },
+          {
+            "id": "D19",
+            "title": "重命名设备",
+            "body": "在设备详情中编辑名称。重命名不影响历史记录。",
+            "score": 0.9119815208953255,
+            "matched": [
+              "@device"
+            ],
+            "coverage": 0.5
+          }
+        ],
+        "cited": null,
+        "rank": null,
+        "correct": true,
+        "violations": []
+      },
+      "change": "stable"
+    },
+    {
+      "query": {
+        "id": "Q27",
+        "text": "灯光亮度",
+        "gold": [],
+        "role": "viewer",
+        "as_of": "2026-06-01",
+        "product": "Drift"
+      },
+      "lexical": {
+        "terms": [
+          "亮度",
+          "光亮",
+          "灯光"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [],
+        "cited": null,
+        "rank": null,
+        "correct": true,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "亮度",
+          "光亮",
+          "灯光"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [],
+        "cited": null,
+        "rank": null,
+        "correct": true,
+        "violations": []
+      },
+      "change": "stable"
+    },
+    {
+      "query": {
+        "id": "Q28",
+        "text": "export logs PDF",
+        "gold": [],
+        "role": "viewer",
+        "as_of": "2026-06-01",
+        "product": "Drift"
+      },
+      "lexical": {
+        "terms": [
+          "export",
+          "logs",
+          "pdf"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [],
+        "cited": null,
+        "rank": null,
+        "correct": true,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@export",
+          "@log",
+          "pdf"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D02",
+            "title": "导出日志 · 新版",
+            "body": "在事件中心选中设备，导出格式为 JSONL。",
+            "score": 5.321022225454665,
+            "matched": [
+              "@export",
+              "@log"
+            ],
+            "coverage": 0.6666666666666666
+          }
+        ],
+        "cited": "D02",
+        "rank": null,
+        "correct": false,
+        "violations": []
+      },
+      "change": "regressed"
+    },
+    {
+      "query": {
+        "id": "Q29",
+        "text": "battery replacement price",
+        "gold": [],
+        "role": "viewer",
+        "as_of": "2026-06-01",
+        "product": "Drift"
+      },
+      "lexical": {
+        "terms": [
+          "battery",
+          "price",
+          "replacement"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D14",
+            "title": "Battery history",
+            "body": "Battery history is retained for fourteen days.",
+            "score": 3.732888339654074,
+            "matched": [
+              "battery"
+            ],
+            "coverage": 0.3333333333333333
+          }
+        ],
+        "cited": null,
+        "rank": null,
+        "correct": true,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "@battery",
+          "price",
+          "replacement"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [
+          {
+            "id": "D14",
+            "title": "Battery history",
+            "body": "Battery history is retained for fourteen days.",
+            "score": 3.6348439406550215,
+            "matched": [
+              "@battery"
+            ],
+            "coverage": 0.3333333333333333
+          }
+        ],
+        "cited": null,
+        "rank": null,
+        "correct": true,
+        "violations": []
+      },
+      "change": "stable"
+    },
+    {
+      "query": {
+        "id": "Q30",
+        "text": "换绑邮箱",
+        "gold": [],
+        "role": "viewer",
+        "as_of": "2026-06-01",
+        "product": "Drift"
+      },
+      "lexical": {
+        "terms": [
+          "换绑",
+          "绑邮",
+          "邮箱"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [],
+        "cited": null,
+        "rank": null,
+        "correct": true,
+        "violations": []
+      },
+      "bilingual": {
+        "terms": [
+          "换绑",
+          "绑邮",
+          "邮箱"
+        ],
+        "eligible": 14,
+        "excluded": {
+          "expired": 2,
+          "role": 6,
+          "product": 2
+        },
+        "hits": [],
+        "cited": null,
+        "rank": null,
+        "correct": true,
+        "violations": []
+      },
+      "change": "stable"
+    }
+  ]
+}
