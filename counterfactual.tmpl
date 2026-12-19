@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScopeBench · 单因素检索对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#182d43;font:16px/1.56 system-ui,-apple-system,"PingFang SC",sans-serif}
+main{max-width:1170px;margin:auto;padding:25px 32px 48px}
+header,.line,.tools,.nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{border-bottom:1px solid #ccd8e2;padding-bottom:18px}strong{font-weight:680}
+header strong{letter-spacing:.02em;font-size:1.14rem}header strong:before{content:"";display:inline-block;width:17px;height:17px;border:4px solid #006d69;border-radius:50%;box-shadow:inset 0 0 0 3px #f4f7fa;background:#006d69;margin-right:10px;vertical-align:-5px}
+a{color:#006763;text-decoration-thickness:1px;text-underline-offset:4px}h1{font-size:clamp(1.75rem,4vw,2.6rem);line-height:1.25;letter-spacing:-.025em;margin:28px 0 8px}p{margin:.45em 0}small,.sub,footer{color:#516777;font-size:.91rem}
+h2{font-size:1.13rem;margin:0 0 8px}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #b7c7d4;border-radius:8px;padding:8px 12px;max-width:100%}
+button,select{cursor:pointer}button:hover{background:#edf6f5;border-color:#007571}button:focus-visible,input:focus,select:focus{outline:3px solid #4290d0;outline-offset:1px}
+.deck,.detail{background:white;border:1px solid #d3dee7;border-radius:14px;padding:20px 24px;margin-top:20px}
+.numbers,.chart{display:grid;gap:22px;grid-template-columns:repeat(4,1fr)}.numbers{padding:16px 0 12px;border-bottom:1px solid #e2e9ee;margin-bottom:12px}
+.numbers strong{display:block;font-size:1.95rem;line-height:1.3;font-variant-numeric:tabular-nums}.alert{color:#ad3c23}.ok{color:#006d68}
+.chart{grid-template-columns:repeat(5,1fr);gap:10px}.bar{height:11px;border-radius:4px;overflow:hidden;display:flex;background:#dfe6ee;margin:.55em 0}
+.bar i:first-child{background:#007974}.bar i:nth-child(2){background:#d6653e}
+.chart button{text-align:left;border:1px solid transparent;border-radius:8px;padding:10px 8px}
+.chart button[aria-pressed=true]{border-color:#007974;background:#edf8f7}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.88rem;color:#526579;margin:.55em 0 0}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:5px}
+.tools{align-items:end;justify-content:start;margin:24px 0 0}.tools label{flex:1;min-width:135px}
+.tools label:nth-child(3){flex:1.6}.tools label span{display:block;font-size:.9rem;margin-bottom:4px}
+.tools input,.tools select{width:100%;height:44px}.tools button{height:44px}.nav{margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.tile{background:#f5f8fb;border-radius:10px;padding:15px;min-width:0;overflow-wrap:anywhere}
+.tile b{font-weight:650}.question{font-size:1.25rem;line-height:1.42;white-space:pre-wrap;min-height:2em}
+.tag{display:inline-block;font-family:ui-monospace,monospace;font-size:1rem;font-weight:650;letter-spacing:.01em}
+dl{display:grid;grid-template-columns:auto 1fr;margin:16px 0 0;gap:8px 16px}dt{color:#546c7e;font-size:.92rem}dd{margin:0;overflow-wrap:anywhere}
+em{font-style:normal;color:#00645f;background:#d9efeb;border-radius:4px;padding:2px 5px}
+nav{display:flex;gap:8px}.list{max-height:330px;overflow:auto;margin-top:18px;border-top:1px solid #cdd8e1}
+.list button{display:grid;grid-template-columns:.7fr 1fr 2.2fr 1.1fr 1.1fr;width:100%;text-align:left;border:0;border-bottom:1px solid #e1e8ee;border-radius:0;padding:12px 8px;gap:8px}
+.list span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.list button[aria-pressed=true]{background:#e5f3f2;box-shadow:inset 3px 0 #007974}
+.list button:focus-visible{outline-offset:-3px}footer{margin-top:20px}footer p{max-width:94ch}summary{cursor:pointer;font-weight:600}
+@media(max-width:800px){main{padding:14px}.numbers{grid-template-columns:1fr 1fr;gap:16px}.deck,.detail{padding:15px}.chart{grid-template-columns:repeat(2,1fr);gap:1px}.tiles{grid-template-columns:1fr}.list button{grid-template-columns:48px 1fr 1fr}.list span:nth-child(3),.list span:nth-child(4){display:none}.numbers strong{font-size:1.55rem}.tools label{min-width:46%}.tools label:nth-child(3){min-width:100%}.question{min-height:0}}
+</style>
+<main>
+<header><strong>ScopeBench</strong><a href="https://github.com/weizechen020420-sketch/scopebench">查看源码与样例</a></header>
+<h1>换个问法，引用还对吗？</h1>
+<p id="intro" class="sub"></p>
+<section class="deck">
+<div class="line"><h2>每次只改一个条件</h2><select aria-label="检索方法" id="method"><option value="bilingual">双语词表 BM25</option><option value="lexical">原词 BM25</option></select></div>
+<div class="numbers" id="summary"></div>
+<div class="chart" id="chart"></div>
+<p class="legend"><span style="--c:#007974">两端都正确</span><span style="--c:#d6653e">未通过</span><span style="--c:#dfe6ee">仅观察</span>选择上方条形图可筛选对应条件。</p>
+</section>
+<div class="tools">
+<label><span>改动条件</span><select id="axis"><option value="">全部条件</option></select></label>
+<label><span>检查结果</span><select id="filter"><option value="">全部结果</option><option value="new">新增错误</option><option value="fail">所有未通过</option><option value="pass">两端都正确</option><option value="watch">仅观察</option><option value="unsafe">隔离异常</option></select></label>
+<label><span>检索题号、文本或文档编号</span><input type="search" id="term" placeholder="例如 Q12、导出、D02" autocomplete="off"></label>
+<button id="reset">清除筛选</button><button id="save">导出筛选结果</button>
+</div>
+<section class="detail">
+<div class="line nav"><strong id="count" aria-live="polite"></strong><nav><button id="prev">上一组</button><button id="next">下一组</button></nav></div>
+<div id="case" aria-live="polite"></div>
+<div class="list" id="records" aria-label="对照记录"></div>
+</section>
+<footer><details open><summary>如何判分</summary>
+<p>每组都从原问题出发。日期向前或向后一天，角色和产品换成语料中的其他选项。文字测试在两端加入全角空格，或换成手写的另一种语言表达。翻译沿用原问题的参考答案，可能涉及语义判断。</p>
+<p>有参考答案时，两端都答对且通过隔离检查才计为通过。新增错误表示原题正确、变体答错。上下文变化缺乏明确标签时只观察引用变化，不猜正确答案。没有任何可见文档时应拒答。切换检索器不会改变参考答案。</p>
+<p>隔离检查逐个核对返回的编号，再将不可见文档从语料中移除后重跑，对比得分、排序、引用和候选信息。一个问题可生成多组相关对照，不能将它们视作独立样本。此页只重放离线计算结果。</p>
+</details></footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), report=JSON.parse($("data").textContent);
+const labels={role:"角色",product:"产品",day:"日期",spacing:"全角空格",translation:"中英互译"};
+const reasons={keep:"应保留参考范围",restore:"应恢复引用",switch:"应切换文档",abstain:"应拒答",observe:"仅观察引用变化",overlap:"可接受的文档集合有变化"};
+const sources={translation:"沿用原题标签",spacing:"沿用原题标签",empty:"无可见文档",unlabeled:"没有对应题目"};
+function node(tag,text,cls){const p=document.createElement(tag);if(text!==undefined)p.textContent=text;if(cls)p.className=cls;return p}
+const method=()=>$("method").value, bad=r=>r.original_correct&&r.target_correct===false;
+const name=r=>!r.isolation_ok?"隔离异常":r.pair_ok===null?"仅观察":bad(r)?"新增错误":r.pair_ok?"通过":"未通过";
+const resultClass=r=>!r.isolation_ok||r.pair_ok===false?"alert":r.pair_ok?"ok":"sub";
+const ref=arr=>arr===null?"未标注":arr.length?arr.join(" / "):"拒答";
+const cite=c=>c===null?"拒答":c;
+let list=[],position=0;
+$("intro").textContent=report.queries+" 道样例题 · "+report.cases.length+" 组有方向的对照 · 引用门槛 "+report.threshold+" · 最多保留 "+report.k+" 个候选";
+for(const [key,label] of Object.entries(labels))$("axis").add(new Option(label,key));
+function overview(){
+ const stats=report.summary[method()],items=[["通过 / 有标签",stats.passed+" / "+stats.labeled,"ok"],["新增错误",stats.newly_wrong,stats.newly_wrong?"alert":"ok"],["无标签 · 仅观察",report.cases.length-stats.labeled],["隔离异常",stats.isolation_failures,stats.isolation_failures?"alert":"ok"]];
+ $("summary").replaceChildren();for(const [label,n,cls] of items){const block=node("div");block.append(node("small",label),node("strong",n,cls));$("summary").append(block)}
+ $("chart").replaceChildren();
+ for(const [key,label] of Object.entries(labels)){
+  const rows=report.cases.filter(x=>x.axis===key).map(x=>x[method()]);if(!rows.length)continue;
+  const pass=rows.filter(r=>r.pair_ok===true).length,fail=rows.filter(r=>r.pair_ok===false).length;
+  const b=node("button"),bar=node("div",undefined,"bar");b.setAttribute("aria-pressed",String(key===$("axis").value));
+  for(const num of [pass,fail]){const part=node("i");part.style.width=num/rows.length*100+"%";bar.append(part)}
+  b.append(node("strong",label),bar,node("small",pass+" 通过 · "+fail+" 失败 · "+(rows.length-pass-fail)+" 观察"));
+  b.onclick=()=>{$("axis").value=$("axis").value===key?"":key;refresh()};$("chart").append(b)
+ }
+}
+function tile(q,scope,title,gold,r,second){
+ const box=node("div",undefined,"tile"),meta=node("p",undefined,"sub"),dl=node("dl");
+ for(const field of ["product","role","as_of"]){if(meta.childNodes.length)meta.append(" · ");meta.append(node(q.field===field&&second?"em":"span",scope[field]))}
+ const pairs=[["预期引用",ref(gold)],["实际引用",cite(r.cited)],["返回候选",r.hits.join(" · ")||"无"],["范围内文档",r.eligible+" 篇"]];
+ if(r.leaks.length)pairs.push(["越界编号",r.leaks.join(" · ")]);
+ if(r.differs.length)pairs.push(["隔离差异",r.differs.join(" · ")]);
+ for(const [l,v] of pairs)dl.append(node("dt",l),node("dd",v,l==="实际引用"?"tag":""));
+ box.append(node("strong",title),node("p",scope.text,"question"),meta,dl);return box
+}
+function show(scroll=false){
+ const q=list[position],box=$("case");box.replaceChildren();
+ $("count").textContent=q?"第 "+(position+1)+" 组，共 "+list.length+" 组":"没有符合条件的记录";
+ $("next").disabled=$("prev").disabled=list.length<2;$("save").disabled=!list.length;
+ if(!q)return;
+ const r=q[method()],header=node("div",undefined,"line"),tiles=node("div",undefined,"tiles");
+ header.append(node("strong",q.id+" · "+labels[q.axis]+" · "+reasons[q.expected]),node("strong",name(r),resultClass(r)));
+ tiles.append(tile(q,q.before,"原问题",q.gold,r.before,false),tile(q,{...q.before,[q.field]:q.value},"改变条件后",q.target,r.after,true));
+ box.append(header,tiles,node("p","变体依据为 "+(Object.prototype.hasOwnProperty.call(sources,q.reference)?sources[q.reference]:q.reference)+"。"+(r.changed?"引用发生变化。":"引用保持不变。")+(r.isolation_ok?"两端均通过隔离检查。":"隔离检查异常。"),"sub"));
+ Array.from($("records").children).forEach((b,i)=>b.setAttribute("aria-pressed",String(i===position)));
+ if(scroll){const p=$("records"),b=p.children[position];p.scrollTop+=b.getBoundingClientRect().top-p.getBoundingClientRect().top-4}
+}
+function refresh(focus=false){
+ overview();const term=$("term").value.trim().toLowerCase(),axis=$("axis").value,filter=$("filter").value;
+ list=report.cases.filter(q=>{
+  const r=q[method()],matches={"":true,new:bad(r),fail:r.pair_ok===false,pass:r.pair_ok===true,watch:r.pair_ok===null,unsafe:!r.isolation_ok};
+  return (!axis||q.axis===axis)&&matches[filter]&&[q.id,q.before.text,q.value,...q.gold,...(q.target||[]),...r.before.hits,...r.after.hits].join(" ").toLowerCase().includes(term)
+ });
+ position=focus?Math.max(0,list.findIndex(q=>bad(q[method()])&&q[method()].after.cited!==null)):0;
+ const rows=$("records");rows.replaceChildren();rows.scrollTop=0;
+ list.forEach((q,i)=>{
+  const r=q[method()],b=node("button");
+  for(const v of [q.id,labels[q.axis],q.before.text,cite(r.before.cited)+" / "+cite(r.after.cited)])b.append(node("span",v));
+  b.append(node("span",name(r),resultClass(r)));b.onclick=()=>{position=i;show()};rows.append(b)
+ });show(focus)
+}
+for(const id of ["filter","axis","method"])$(id).onchange=()=>refresh();
+$("term").oninput=()=>refresh();
+$("reset").onclick=()=>{for(const id of ["filter","axis","term"])$(id).value="";refresh()};
+$("prev").onclick=()=>{position=(position+list.length-1)%list.length;show(true)};
+$("next").onclick=()=>{position=(position+1)%list.length;show(true)};
+$("save").onclick=()=>{
+ const file=new Blob([JSON.stringify({method:method(),threshold:report.threshold,k:report.k,cases:list},null,2)],{type:"application/json"});
+ const a=node("a");a.href=URL.createObjectURL(file);a.download="scopebench-selection.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+refresh(true);
+</script></html>

@@ -1,6 +1,6 @@
 # ScopeBench
 
-[在线评测报告](https://weizechen020420-sketch.github.io/scopebench/) · [下载源码](https://github.com/weizechen020420-sketch/scopebench/archive/refs/heads/main.zip)
+[在线评测报告](https://weizechen020420-sketch.github.io/scopebench/) · [单因素检索对照](https://weizechen020420-sketch.github.io/scopebench/counterfactual.html) · [下载源码](https://github.com/weizechen020420-sketch/scopebench/archive/refs/heads/main.zip)
 
 **给中英文帮助中心加一份能拦住错误引用的回归测试。**
 
@@ -9,6 +9,38 @@ ScopeBench compares plain and bilingual BM25 under the same product, role and da
 ![双语词表对照结果，正确引用从 11/20 增至 20/20，误引从 0/10 增至 1/10](comparison.svg)
 
 一个运维人员搜索 `export logs PDF`。双语词表把前两个词映射到了“导出日志”，结果第一名是讲 JSONL 的新版文档。召回改进了，引用却错了。这个例子保留在 [Q28](queries.json) 中，可以用来检查发布流程能否发现少量新增错误。
+
+## 换个问法，引用还对吗？
+
+[交互式对照页](counterfactual.html)默认展示 Q12。输入 `Change timezone settings` 时，双语检索正确引用 D12。换成“更改时区设置”后，第一名变成了讲定时巡检的 D04。选择“新增错误”还能看到另外 6 道换语言后漏答的题。切换检索方法、点击条形图或搜索编号可以缩小范围，也可以把当前记录导出为 JSON。
+
+[对照工具](counterfactual.py)从同一批 30 道题出发，每次只改一个字段。使用默认门槛 0.55 和前三名候选，结果如下。
+
+| 改动 | 对照数 | 有明确预期 | 原词组通过 | 双语组通过 |
+| --- | ---: | ---: | ---: | ---: |
+| 换产品 | 30 | 2 | 2 | 2 |
+| 换角色 | 30 | 4 | 2 | 4 |
+| 日期前移或后移一天 | 60 | 6 | 2 | 6 |
+| 首尾加全角空格 | 30 | 30 | 21 | 29 |
+| 中英互译 | 30 | 30 | 9 | 22 |
+| 合计 | 180 | 72 | 36 | 63 |
+
+同一对题反向测试单独计数。180 组对照共享原题，不能当作 180 个独立样本。只有原题与变体都引用正确或按要求拒答，且两端都通过隔离检查，才记为通过。Q28 在添加空格前后都答错，仍算失败。
+
+- 产品、角色或日期改变后，按问题文本、产品、角色和日期精确查找已有参考题。例如 Q01 后移一天匹配 Q02，应从 D01 切换到 D02。没有参考题且范围内没有文档时必须拒答。其他没有参考题的情况只观察变化，108 组均不计入分母。
+- 文本改写沿用原题标签。[24 组译文](variants.json)覆盖 30 道题，其中同文问题共用译文。互译后语义等价是测试假设，可以逐条复核。自建数据集可选配同格式的 `variants.json`，每项填写原题 `source` 和译文 `variant`。缺少该文件时跳过互译。
+- 每次检查返回候选和引用编号，再独立删除不可见文档重跑检索，对比可见数量、词项、候选顺序与分数、最终引用。两种方法在本样例中都未出现隔离异常，仍需用实际数据另行验证。
+
+在源码目录运行以下命令。网页自带数据，可离线打开。
+
+```sh
+python3 -B counterfactual.py
+python3 -B counterfactual.py --html > local.html
+python3 -B counterfactual.py --json > audit.json
+python3 -B counterfactual.py --strict
+```
+
+此工具的严格模式检查同一种方法在改动条件前后的表现。任一方法出现隔离异常，或双语组从答对变成答错时返回 1。默认样例有 7 个新增错误，故最后一条命令应返回 1。正常完成返回 0，输入或参数错误返回 2。可用 `--data my-set`、`-k 5`、`--threshold 0.75` 更换数据与设置。
 
 ## 快速复现 / Quick start
 
@@ -20,7 +52,7 @@ ScopeBench compares plain and bilingual BM25 under the same product, role and da
 # Compare both retrievers and write index.html plus results.json
 python3 -B scopebench.py
 
-# Run all 36 unit and integration tests
+# Run all 51 unit and integration tests
 python3 -B -m unittest -v
 
 # Inspect one scoped request
