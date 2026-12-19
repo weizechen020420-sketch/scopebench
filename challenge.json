@@ -1,0 +1,12 @@
+[
+  {
+    "id": "X01", "product": "Drift", "role": "viewer", "as_of": "2026-06-01",
+    "en": "Is there a fee for timezone settings?", "zh": "时区设置费用", "gold": [],
+    "why": "Instructions for changing a timezone do not establish whether the change is free."
+  },
+  {
+    "id": "X02", "product": "Drift", "role": "viewer", "as_of": "2026-06-01",
+    "en": "Is dashboard sharing limited to ten times?", "zh": "看板共享仅限十次吗？", "gold": [],
+    "why": "A restriction on membership says nothing about the number of times a dashboard can be shared."
+  }
+]

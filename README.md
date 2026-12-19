@@ -1,4 +1,41 @@
-# ScopeBench
+# ScopeBench · Bilingual search release review
+
+[**Review the invoice failure**](https://weizechen020420-sketch.github.io/scopebench/review.html#H23) · [Release decision](DECISION.md) · [Support handoff](SUPPORT.md) · [AI review](AI_REVIEW.md)
+
+**Would you ship a search change that passed every development case?** The candidate fixed eight pairs on the original set. On new wording it lost one. A customer asked which currencies were available, and the English result pointed to an article about where to download an invoice.
+
+| English / Chinese question pairs | Current search | Candidate |
+| --- | ---: | ---: |
+| Development cases | 22/30 | 30/30 |
+| Independently written cases | 8/24 | 7/24 |
+| Extra challenges about price and limits | 1/2 | 0/2 |
+
+**Decision · HOLD.** The [candidate](candidate.py) expands bilingual terms, gives titles extra weight and checks requested file formats. It runs alongside the original code during evaluation. The default search is unchanged. It also has known failures, including an unsupported PDF result. The [support note](SUPPORT.md) shows how to handle those cases.
+
+## Investigate a failure
+
+1. Compare [Q12](https://weizechen020420-sketch.github.io/scopebench/review.html#Q12) with [H23](https://weizechen020420-sketch.github.io/scopebench/review.html#H23). Read the original article or its English gloss. Check what the customer actually asked.
+2. Change the set or filter for new errors. Export a case as Markdown to hand it to the next reviewer.
+3. Rebuild the evidence locally with Python 3.9+ and the standard library. The [interactive report](review.html) also works offline after download.
+
+```sh
+python3 -B -m unittest discover
+python3 -B review.py --check
+python3 -B model_eval.py
+python3 -B review.py --gate
+```
+
+The last command exits **1** for the current hold. The preceding checks should pass. A matching snapshot confirms that the results can be reproduced. The promotion gate blocks an unsupported citation, a newly wrong answer in either language, or fewer passing pairs in any set. Invalid input exits 2. Use `python3 -B review.py --out new-run` to generate a fresh report directory.
+
+## What counts as evidence?
+
+A pair passes only when both languages cite an accepted article or both correctly abstain. For each query the evaluator removes ineligible documents and repeats the search to check that product, role and date filters isolate the results. [Review JSON](review.json) contains the cases, article text and predictions.
+
+The examples are synthetic. A separate AI-assisted author wrote the [24 additional pairs](unseen.json) from the document collection without access to the candidate implementation. The [two challenges](challenge.json) came from design work and are counted separately. Future tuning on these public examples calls for a fresh evaluation set. The [additional AI reading exercise](AI_REVIEW.md) uses stored selections and has no effect on the release gate.
+
+## 中文导读
+
+先看 [H23 发票币种](https://weizechen020420-sketch.github.io/scopebench/review.html#H23)，再看 [Q12 时区设置](https://weizechen020420-sketch.github.io/scopebench/review.html#Q12)。前者展示新版如何答非所问，后者展示新版修好的问题。下面是原有基线实验，比较普通检索和双语检索。上面的新版实验用双语检索作为起点。
 
 [在线评测报告](https://weizechen020420-sketch.github.io/scopebench/) · [单因素检索对照](https://weizechen020420-sketch.github.io/scopebench/counterfactual.html) · [下载源码](https://github.com/weizechen020420-sketch/scopebench/archive/refs/heads/main.zip)
 
@@ -52,7 +89,7 @@ python3 -B counterfactual.py --strict
 # Compare both retrievers and write index.html plus results.json
 python3 -B scopebench.py
 
-# Run all 51 unit and integration tests
+# Run all unit and integration tests
 python3 -B -m unittest -v
 
 # Inspect one scoped request

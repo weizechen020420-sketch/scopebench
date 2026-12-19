@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ScopeBench · Bilingual release review</title>
+<style>
+:root{--ink:#18283d;--muted:#54677d;--line:#d9e1e9;--paper:#f5f7fa;--blue:#234eb3;--sky:#edf3ff;--good:#006a51;--bad:#ac3827}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1140px,94%);margin:auto}
+header{background:#12253f;color:#fff}header .wrap{min-height:62px}
+.row,.bar,.actions,.tabs,.statusline,.filters,.brand,.nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row,.bar{justify-content:space-between}.brand{font-size:21px;font-weight:680;letter-spacing:-.6px}.brand svg{width:33px;height:34px}
+.overline,.eyebrow{font-size:11px;letter-spacing:.12em;font-weight:720;text-transform:uppercase}.overline{color:#c9d5ec}.eyebrow{color:var(--muted)}
+main{padding:27px 0 32px}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3vw,38px);letter-spacing:-1.2px;line-height:1.18;font-weight:680}
+h2{font-size:20px;line-height:1.35;letter-spacing:-.35px}h3{font-size:16px}p,small,footer{color:var(--muted)}small,footer{font-size:13px}
+.intro p{margin-top:7px}.decision{display:flex;gap:12px;align-items:center}.decision strong{padding:6px 14px;border-radius:7px;font-size:17px;letter-spacing:.02em}
+.pass{color:var(--good);background:#e1f4ec}.fail{color:var(--bad);background:#fce8e3}.neutral{color:#435774;background:#edf1f7}
+button,select,input{font:inherit;color:inherit;border:1px solid #c8d3df;background:white;padding:8px 12px;border-radius:8px;max-width:100%;min-height:39px}
+button,select{cursor:pointer}button{font-size:14px;font-weight:575}
+button:hover:not(:disabled),select:hover{background:#f3f7ff;border-color:#91abd4}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #487bee;outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}.primary{background:var(--blue);border-color:var(--blue);color:white}
+.primary:hover:not(:disabled){background:#193d95;border-color:#193d95}
+[hidden]{display:none!important}.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:21px 0 8px}
+.group{text-align:left;padding:14px 17px;border:1px solid var(--line);border-radius:13px;display:grid;gap:8px}
+.group[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:#f8faff}
+.group .name{font-size:16px;font-weight:650}.group[aria-pressed=true] .name{color:var(--blue)}
+.group .score{display:flex;gap:10px;align-items:baseline;font-size:21px;line-height:1.2;font-weight:650}
+.score span{font-size:17px;font-weight:500;color:var(--muted)}.score .arrow{color:#8293a8}
+.group small{font-size:12.5px;font-weight:470}.group .counts{display:block}
+.stripe{display:flex;gap:3px;height:5px}.stripe i{border-radius:2px;min-width:2px;flex:1;background:#d9e1eb}
+.stripe i.hit{background:#6784bc}.group[aria-pressed=true] .hit{background:var(--blue)}
+.legend{font-size:13px}.filters{margin:22px 0 13px;gap:7px}
+.filters button{border-radius:22px;background:transparent;min-height:36px;padding:6px 13px;font-size:13px}
+.filters button[aria-pressed=true]{background:#193257;border-color:#193257;color:white}
+.filters b{font-weight:660;margin-left:7px}.filters small{margin-left:auto}
+.sheet{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 4px #18283d04;overflow:hidden}
+.bar{padding:15px 19px;border-bottom:1px solid var(--line);background:#fcfdff}.nav{gap:6px;flex-wrap:nowrap;min-width:0}.nav select{font-size:14px;min-width:0;max-width:320px;text-overflow:ellipsis}.nav button{font-size:18px;line-height:1}
+.actions{gap:7px}.share{display:flex;align-items:center;gap:10px;padding:10px 19px;flex-wrap:wrap}.share input{flex:1;min-width:180px}
+.body{padding:21px}.qid,.docid{font:650 14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--blue)}
+.qid{background:var(--sky);padding:3px 9px;border-radius:7px;font-size:18px}.badge{font-size:12px;font-weight:680;padding:4px 9px;border-radius:6px;display:inline-block;line-height:1.4}
+.info{margin:8px 0 16px;font-size:14px}.basis{background:#f1f5fa;border-radius:9px;padding:13px 16px;border-left:3px solid #6f8ac0}
+.basis strong{font-size:14px}.basis p{color:#304660;font-size:14px;margin-top:3px;white-space:pre-wrap}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:19px 0 0}
+.pair{display:flex;flex-direction:column;gap:10px}.pair+.pair{border-left:1px solid var(--line);padding-left:18px}
+.lang{letter-spacing:.08em;text-transform:uppercase;font-size:12px;font-weight:700;color:var(--muted)}
+.prompt{font-size:17px;line-height:1.47;color:var(--ink);font-weight:510;margin:0 0 3px;flex:1;white-space:pre-wrap}
+:lang(zh){font-family:"PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif}.pairGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ref{text-align:left;display:flex;flex-direction:column;gap:6px;padding:12px;min-width:0;border-radius:10px;cursor:pointer;border:1px solid var(--line)}
+.ref[aria-pressed=true]{border-color:#5477c8;background:#f2f6ff;box-shadow:inset 0 0 0 1px #5477c8}
+.ref .row{width:100%;gap:4px}.ref small{font-weight:480;line-height:1.4}.ref .docid{font-size:16px}
+.ref .label{font-size:12px;font-weight:550;color:var(--muted)}.ref .badge{font-size:11px;padding:3px 7px}
+.noSource{cursor:default;background:#fafbfc}.noSource strong{font-size:15px}.hint{margin:12px 0 0;font-size:13px}
+.evidence{border-top:1px solid var(--line);margin:19px -21px -21px;padding:20px 21px 23px;background:#fbfcfe}
+.tabs{gap:7px}.tabs button{padding:5px 10px;min-height:34px}
+.tabs [aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:white}.docline{margin:15px 0 9px}
+.excerpt{display:grid;grid-template-columns:1fr 1fr;gap:22px}.excerpt p{white-space:pre-wrap;color:#2a3f57;margin-top:6px;font-size:14px}
+#empty{padding:26px;text-align:center}#empty p{margin:6px 0 14px}footer{padding:16px 0}
+button,section,p,h2,h3,span{overflow-wrap:anywhere}
+@media(max-width:890px){.filters small{width:100%;margin:2px 0}.group{padding:12px}.group .row{gap:3px}.group .counts{font-size:12px}.nav select{max-width:250px}.pairGrid{gap:6px}.ref{padding:9px}.ref .row{align-items:flex-start}.compare{gap:12px}.pair+.pair{padding-left:12px}}
+@media(max-width:710px){.wrap{width:94%}main{padding-top:20px}.brand{font-size:19px}.brand svg{width:29px}.overline{font-size:10px;letter-spacing:.05em}.decision{gap:8px}.decision strong{font-size:14px;padding:4px 9px}
+.groups{gap:6px;margin-top:16px}.group{padding:9px 7px;gap:6px;align-content:start}.group .name{font-size:14px}.group .score{display:grid;gap:3px;font-size:17px}.score .arrow{display:none}.score span{font-size:13px}.group .counts{font-size:11px;line-height:1.6}.group small{font-size:11px}.group .row{display:block}.stripe{gap:1px}.stripe i{min-width:0}
+.filters{gap:5px;margin:14px 0 10px}.filters button{padding:5px 10px;font-size:12px}.filters b{margin-left:4px}.filters small,.legend{font-size:12px}
+.bar{padding:12px}.nav,.actions{width:100%}.nav select{flex:1;max-width:none}.actions button{flex:1;font-size:13px;padding:7px 4px}
+.body{padding:14px}.compare,.excerpt{grid-template-columns:1fr}.pair+.pair{border-top:1px solid var(--line);border-left:none;padding:15px 0 0}.prompt{font-size:16px}.ref{padding:10px}.basis{padding:10px 12px}
+.evidence{margin:17px -14px -14px;padding:15px 14px}.statusline{gap:6px}.info{font-size:13px}.excerpt{gap:14px}.docline{font-size:15px}}
+@media(max-width:385px){.wrap{width:96%}.overline{font-size:9px}.brand{gap:5px}.group .name{font-size:12px}.group .counts{font-size:10px}.ref .row{align-items:flex-start;flex-direction:column}.group .score{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 5h22v18H13l-7 6v-6H3z" fill="none" stroke="#8eb5ff" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 13h21v16h-3v5l-7-5H12z" fill="#f7fbff" stroke="#12253f" stroke-width="1.5" stroke-linejoin="round"/><path d="m17 21 3 3 7-7" stroke="#244fa9" stroke-width="2.3" fill="none"/></svg>ScopeBench</div>
+  <span class="overline">Help center &nbsp; / &nbsp; EN + ZH</span>
+</div></header>
+<main class="wrap">
+<noscript>Enable JavaScript to review the embedded cases. This file works offline.</noscript>
+<section class="row intro">
+  <div><h1>Bilingual release review</h1><p>Compare the sources selected for the same customer question in English and Chinese.</p></div>
+  <div class="decision"><span class="eyebrow">Release decision</span><strong id="decision"></strong></div>
+</section>
+<section aria-label="Results by evaluation group">
+  <div class="groups" id="groups" role="group" aria-label="Choose an evaluation group"></div>
+  <p class="legend">Scores show baseline → candidate. Each counts questions that pass in both languages. A pass requires an accepted source, or no citation when the question calls for abstention.</p>
+</section>
+<div class="filters" id="filters" role="group" aria-label="Filter questions in this group"></div>
+<section class="sheet">
+  <div id="empty" hidden><h2>No matching questions</h2><p>There are no cases in this group with the selected outcome.</p><button id="clear">Show all in this group</button></div>
+  <div id="case">
+    <div class="bar">
+      <div class="nav">
+        <button id="previous" aria-label="Previous question">←</button>
+        <select id="picker" aria-label="Question in selected group"></select>
+        <button id="next" aria-label="Next question">→</button>
+      </div>
+      <div class="actions">
+        <button id="copy">Copy case link</button>
+        <button id="save" class="primary">Export Markdown ↓</button>
+      </div>
+    </div>
+    <div id="share" class="share" hidden><label for="address" id="shareLabel"></label><input id="address" readonly></div>
+    <div class="body">
+      <div class="row" aria-live="polite">
+        <div class="statusline"><span class="qid" id="qid"></span><h2 id="product"></h2></div>
+        <div class="statusline" id="outcome"></div>
+      </div>
+      <p class="info" id="context"></p>
+      <div class="basis"><strong id="expected"></strong><p id="why"></p></div>
+      <div class="compare" id="comparison"></div>
+      <p class="hint">Select a citation to read its source below. A missing citation means the system abstained.</p>
+      <section class="evidence" aria-label="Source evidence">
+        <div class="row"><h2>Source evidence</h2><div class="tabs" id="sources" role="group" aria-label="Document to inspect"></div></div>
+        <div id="document" aria-live="polite"></div>
+      </section>
+    </div>
+  </div>
+</section>
+<footer>Evidence stays in your browser. The Markdown export includes the selected question, both language results and the referenced documents.</footer>
+</main>
+<script type="application/json" id="review-data">__REVIEW__</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const {rows, docs, decision} = JSON.parse(el('review-data').textContent);
+const groups = {known:'Known', unseen:'Unseen', challenge:'Challenge'};
+const languages = {en:'English', zh:'Chinese'};
+const versions = {base:'Baseline',candidate:'Candidate'};
+const languageKeys = Object.keys(languages);
+const versionKeys = Object.keys(versions);
+const citation = id => id === null ? 'Abstained' : id;
+const correct = (row,id) => row.gold.length ? row.gold.includes(id) : id === null;
+const pass = (row,v) => languageKeys.every(l => correct(row,row[v][l]));
+const worsened = (row,l) => correct(row,row.base[l]) && !correct(row,row.candidate[l]);
+const improved = (row,l) => !correct(row,row.base[l]) && correct(row,row.candidate[l]);
+const filters = {
+  all: {name:'All', match:() => true},
+  errors: {name:'New errors', match:r => languageKeys.some(l => worsened(r,l))},
+  fixed: {name:'Fixed', match:r => !pass(r,'base') && pass(r,'candidate')},
+  open: {name:'Unresolved', match:r => !pass(r,'base') && !pass(r,'candidate')}
+};
+const groupsOfRows = Object.fromEntries(Object.keys(groups).map(g => [g, rows.filter(r => r.group === g)]));
+const defaultRow = rows.find(r => r.id==='Q12') || rows[0];
+let choice = defaultRow, group = choice.group, filter = 'all', activeRows = [];
+let selectedDoc = null;
+let copyTimer;
+function node(tag, cls='', label='') {
+  const n = document.createElement(tag);
+  if (cls) n.className=cls;
+  n.textContent=label;
+  return n;
+}
+function press(button, on) {
+  button.setAttribute('aria-pressed', String(on));
+}
+function result(row,v) { return pass(row,v) ? 'Pass' : 'Fail'; }
+function sourceIds(row) {
+  const ids = [...row.gold];
+  for (const v of versionKeys) for (const l of languageKeys) ids.push(row[v][l]);
+  return [...new Set(ids.filter(id => id !== null))];
+}
+function outcome(row) {
+  const names = [];
+  if (filters.errors.match(row)) names.push('New error');
+  if (filters.fixed.match(row)) names.push('Fixed');
+  if (filters.open.match(row)) names.push('Unresolved');
+  return names.length ? names : ['Both versions pass'];
+}
+function groupCards() {
+  const cards=Object.entries(groups).map(([key,name])=>{
+    const cases=groupsOfRows[key], n=cases.length;
+    const before=cases.filter(r=>pass(r,'base')).length;
+    const after=cases.filter(r=>pass(r,'candidate')).length;
+    const fixed=cases.filter(filters.fixed.match).length;
+    const button=node('button','group');
+    button.onclick=()=>{group=key; refresh();};
+    button.disabled=n===0;
+    press(button,key===group);
+    const header=node('span','row');
+    header.append(node('span','name',name),node('small','',n+(n===1?' question':' questions')));
+    const scores=node('span','score');
+    const old=node('span','',before+' / '+n);
+    const next=node('strong','',after+' / '+n);
+    old.setAttribute('aria-label',before+' of '+n+' pass at baseline');
+    next.setAttribute('aria-label',after+' of '+n+' pass in candidate');
+    scores.append(old,node('span','arrow','→'),next);
+    const stripe=node('span','stripe');
+    stripe.setAttribute('aria-hidden','true');
+    for(let i=0;i<n;i++) stripe.append(node('i',i<after?'hit':''));
+    button.append(header,scores,stripe,node('small','counts',fixed+' fixed · '+(n-after)+' failing now'));
+    return button;
+  });
+  el('groups').replaceChildren(...cards);
+}
+function filterButtons() {
+  const items=Object.entries(filters).map(([key,info])=>{
+    const n=groupsOfRows[group].filter(info.match).length;
+    const b=node('button','',info.name);
+    b.append(node('b','',String(n)));
+    press(b,key===filter);
+    b.onclick=()=>{filter=key;refresh();};
+    return b;
+  });
+  items.push(node('small','','New errors count any language regression. Unresolved cases fail both versions. These can overlap.'));
+  el('filters').replaceChildren(...items);
+}
+function sourcePanel() {
+  for (const b of document.querySelectorAll('[data-doc]')) press(b,b.dataset.doc===selectedDoc);
+  const panel=el('document');
+  if (selectedDoc===null) {
+    panel.replaceChildren(node('p','docline','Both versions abstained. No document was expected or cited.'));
+    return;
+  }
+  const d=Object.hasOwn(docs,selectedDoc)?docs[selectedDoc]:null;
+  if (!d) {
+    panel.replaceChildren(node('p','docline',selectedDoc+' is absent from the supplied document set.'));
+    return;
+  }
+  const title=node('h3','docline',selectedDoc+'  ·  '+d.title);
+  title.lang=/[\u3400-\u9fff]/.test(d.title)?'zh':'en';
+  const excerpt=node('div','excerpt');
+  for (const [label,body] of [['Original text',d.body],['English summary',d.english]]) {
+    const box=node('div'), p=node('p','',body);
+    if (label==='Original text') p.lang=/[\u3400-\u9fff]/.test(body)?'zh':'en';
+    box.append(node('div','eyebrow',label),p);
+    excerpt.append(box);
+  }
+  panel.replaceChildren(title,excerpt);
+}
+function docButton(id,cls) {
+  const button=node('button',cls);
+  button.dataset.doc=id;
+  button.onclick=()=>{ selectedDoc=id; sourcePanel(); };
+  button.setAttribute('aria-controls','document');
+  return button;
+}
+function side(row,l) {
+  const pair=node('section','pair');
+  const heading=node('div','row');
+  heading.append(node('span','lang',languages[l]+' · '+l.toUpperCase()));
+  if (worsened(row,l)) heading.append(node('span','badge fail','New error'));
+  else if (improved(row,l)) heading.append(node('span','badge pass','Corrected'));
+  const prompt=node('p','prompt',row[l]);
+  prompt.lang=l;
+  const cards=node('div','pairGrid');
+  for (const [v,name] of Object.entries(versions)) {
+    const id=row[v][l], ok=correct(row,id);
+    const box=id===null ? node('div','ref noSource') : docButton(id,'ref');
+    const bar=node('span','row');
+    bar.append(node('span','label',name),node('span',ok?'badge pass':'badge fail',ok?'Pass':'Fail'));
+    box.append(bar,node('strong',id===null?'':'docid',citation(id)));
+    if (id!==null) {
+      const title=Object.hasOwn(docs,id)?docs[id].title:'Document unavailable';
+      box.append(node('small','',title));
+      box.setAttribute('aria-label',languages[l]+' '+name+' '+id+', '+(ok?'pass':'fail')+'. Read '+title);
+    }
+    cards.append(box);
+  }
+  pair.append(heading,prompt,cards);
+  return pair;
+}
+function show(row) {
+  choice=row;
+  const i=activeRows.indexOf(row);
+  el('picker').value=row.id;
+  el('previous').disabled=i<=0;
+  el('next').disabled=i===activeRows.length-1;
+  el('share').hidden=true;
+  resetCopy();
+  el('qid').textContent=row.id;
+  el('product').textContent=row.product;
+  el('context').textContent=groups[row.group]+' group  ·  Role: '+row.role+'  ·  As of '+row.as_of;
+  el('outcome').replaceChildren(...outcome(row).map(t=>node('span',
+    t==='Fixed'?'badge pass':t==='Both versions pass'?'badge neutral':'badge fail',t)));
+  el('expected').textContent=row.gold.length?'Accepted source'+(row.gold.length>1?'s':'')+': '+row.gold.join(' or '):'Expected response: abstain in both languages';
+  el('why').textContent=row.why;
+  el('comparison').replaceChildren(...languageKeys.map(l=>side(row,l)));
+  const ids=sourceIds(row);
+  // Open the candidate's incorrect source first. Keep the accepted IDs visible.
+  selectedDoc=languageKeys.map(l=>row.candidate[l]).find(id=>id!==null && !correct(row,id)) ?? ids[0] ?? null;
+  el('sources').replaceChildren(...ids.map(id=>{
+    const b=docButton(id,'docid');
+    b.textContent=id+(row.gold.includes(id)?' · accepted':'');
+    return b;
+  }));
+  sourcePanel();
+  document.title='ScopeBench · '+row.id+' · Bilingual release review';
+  const hash='#'+encodeURIComponent(row.id);
+  if (location.hash!==hash) {
+    try { history.replaceState(null,'',hash); }
+    catch (_) { location.hash=hash; }
+  }
+}
+function refresh() {
+  groupCards();
+  filterButtons();
+  activeRows=groupsOfRows[group].filter(filters[filter].match);
+  el('empty').hidden=activeRows.length!==0;
+  el('case').hidden=activeRows.length===0;
+  if (!activeRows.length) {
+    try { history.replaceState(null,'',location.pathname+location.search); } catch (_) {}
+    return;
+  }
+  el('picker').replaceChildren(...activeRows.map(r=>new Option(r.id+' · '+r.product+' · '+outcome(r).join(' + '),r.id)));
+  show(activeRows.includes(choice)?choice:activeRows[0]);
+}
+function route() {
+  const linked=rows.find(r=>'#'+encodeURIComponent(r.id)===location.hash) || defaultRow;
+  choice=linked;
+  group=linked.group;
+  filter='all';
+  refresh();
+}
+function resetCopy() {
+  clearTimeout(copyTimer);
+  el('copy').textContent='Copy case link';
+}
+async function copyLink() {
+  const local = !['http:','https:'].includes(location.protocol);
+  const link = (local?'':location.origin+location.pathname)+'#'+encodeURIComponent(choice.id);
+  const id=choice.id;
+  if (!local && navigator.clipboard) {
+    try {
+      await navigator.clipboard.writeText(link);
+      if (choice.id===id) {
+        el('copy').textContent='Link copied';
+        copyTimer=setTimeout(resetCopy,2000);
+      }
+      return;
+    } catch (_) { /* Manual selection also works without clipboard permissions. */ }
+  }
+  if (choice.id!==id) return;
+  el('shareLabel').textContent=local?'Share the HTML file and append this fragment to its address.':'Copy this case link.';
+  el('share').hidden=false;
+  el('address').value=link;
+  el('address').select();
+}
+function markdown(row) {
+  const escape = t=>String(t).replace(/[\\`*_{}\[\]<>|#~]/g,'\\$&').replace(/\r?\n/g,' ');
+  const block = t=>String(t).split(/\r?\n/).map(s=>'    '+s).join('\n');
+  const lines=[
+    '# ScopeBench release review · '+escape(row.id),'',
+    '- Release decision for the run: **'+escape(decision)+'**',
+    '- Evaluation group: '+groups[row.group],
+    '- Product: '+escape(row.product),
+    '- Role: '+escape(row.role),
+    '- As of: '+escape(row.as_of),
+    '- Case outcome: '+outcome(row).join(' / '),
+    '- Bilingual result: '+result(row,'base')+' → '+result(row,'candidate'),
+    '- Accepted response: '+(row.gold.length?row.gold.map(escape).join(' or '):'Abstain in both languages'),
+    '','## Rationale','',block(row.why),'',
+    '## Citation check','',
+    '| Language | Baseline | Candidate | Change |',
+    '| --- | --- | --- | --- |'
+  ];
+  for (const [l,lang] of Object.entries(languages)) {
+    const answers=versionKeys.map(v=>escape(citation(row[v][l]))+' ('+(correct(row,row[v][l])?'pass':'fail')+')');
+    const changed=worsened(row,l)?'New error':improved(row,l)?'Corrected':'Same verdict';
+    lines.push('| '+[lang,...answers,changed].join(' | ')+' |');
+  }
+  for(const [l,lang] of Object.entries(languages)) lines.push('', '## '+lang+' question','',block(row[l]));
+  lines.push('','## Source evidence');
+  const ids=sourceIds(row);
+  if (!ids.length) lines.push('','No source was expected or cited.');
+  for (const id of ids) {
+    const d=Object.hasOwn(docs,id)?docs[id]:null;
+    lines.push('','### '+escape(id)+(row.gold.includes(id)?' · accepted':''),'');
+    if (!d) {lines.push('Source unavailable.');continue;}
+    lines.push(escape(d.title),'','Original text','',block(d.body),'','English summary','',block(d.english));
+  }
+  return lines.join('\n')+'\n';
+}
+function save() {
+  const file=new Blob([markdown(choice)],{type:'text/markdown;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(file);
+  a.download='scopebench-'+choice.id.replace(/[^A-Za-z0-9_-]/g,'_')+'-review.md';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+el('decision').textContent=decision;
+el('decision').className=decision==='READY'?'pass':'fail';
+el('picker').onchange=e=>show(activeRows.find(r=>r.id===e.target.value));
+el('previous').onclick=()=>show(activeRows[activeRows.indexOf(choice)-1]);
+el('next').onclick=()=>show(activeRows[activeRows.indexOf(choice)+1]);
+el('clear').onclick=()=>{filter='all';refresh();};
+el('copy').onclick=copyLink;
+el('save').onclick=save;
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>

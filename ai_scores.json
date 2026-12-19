@@ -1,0 +1,21 @@
+{
+  "groups": {
+    "unseen": {
+      "pairs": 24,
+      "en": 24,
+      "zh": 24,
+      "both": 24,
+      "unsupported": 8,
+      "declined_both": 8
+    },
+    "challenge": {
+      "pairs": 2,
+      "en": 2,
+      "zh": 2,
+      "both": 2,
+      "unsupported": 2,
+      "declined_both": 2
+    }
+  },
+  "errors": []
+}
