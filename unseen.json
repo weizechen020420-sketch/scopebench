@@ -1,0 +1,274 @@
+[
+  {
+    "id": "H01",
+    "product": "Drift",
+    "role": "viewer",
+    "as_of": "2026-03-31",
+    "en": "I need to send a technician the logs for one device. Where do I start the export, and what kind of file will I get?",
+    "zh": "我要把一台设备的日志发给技术人员。在哪儿导出，拿到的是什么格式的文件？",
+    "gold": [
+      "D01"
+    ],
+    "why": "D01 gives the device page, Logs and CSV for this date before the April change."
+  },
+  {
+    "id": "H02",
+    "product": "Drift",
+    "role": "owner",
+    "as_of": "2025-11-18",
+    "en": "If I set a monthly spending alert, will that automatically bring down the amount on my bill?",
+    "zh": "我设了每月费用上限提醒，账单上的金额会自动减下来吗？",
+    "gold": [
+      "D22"
+    ],
+    "why": "D22 says the monthly spending alert does not automatically reduce the bill."
+  },
+  {
+    "id": "H03",
+    "product": "Drift",
+    "role": "viewer",
+    "as_of": "2026-05-03",
+    "en": "How long do I have to download an archive from a monthly report before it expires?",
+    "zh": "月报里的归档文件多久会过期？我想知道还有多长的下载期限。",
+    "gold": [],
+    "why": "D06 expired on May 1. No current Drift document gives an archive retention period."
+  },
+  {
+    "id": "H04",
+    "product": "Loom",
+    "role": "viewer",
+    "as_of": "2025-02-14",
+    "en": "We're retiring an old unit. Will we still have a record of its last event?",
+    "zh": "我们准备让一台老设备退役。退役后还会保留它最后一次事件的记录吗？",
+    "gold": [
+      "L02"
+    ],
+    "why": "L02 explicitly preserves the most recent event after device retirement."
+  },
+  {
+    "id": "H05",
+    "product": "Drift",
+    "role": "owner",
+    "as_of": "2026-02-12",
+    "en": "Our team moved to another time zone. Where do I change it, and will the timestamps in earlier exports shift too?",
+    "zh": "团队搬到了另一个时区。去哪儿改时区？以前导出的文件里的时间戳也会跟着变吗？",
+    "gold": [
+      "D12"
+    ],
+    "why": "D12 locates the timezone setting and says existing exports retain their timestamps."
+  },
+  {
+    "id": "H06",
+    "product": "Drift",
+    "role": "viewer",
+    "as_of": "2025-12-03",
+    "en": "A teammate is taking over the workspace. How long do they have to confirm the handover?",
+    "zh": "同事要接手这个工作区。对方需要在多久之内确认移交？",
+    "gold": [],
+    "why": "Only D03 gives the confirmation deadline, and it is restricted to owners."
+  },
+  {
+    "id": "H07",
+    "product": "Drift",
+    "role": "viewer",
+    "as_of": "2025-08-26",
+    "en": "I'm about to join a meeting. Where can I silence notifications, and what lengths of time can I choose?",
+    "zh": "我马上要开会了。在哪儿能把通知静音？有哪几种时长可选？",
+    "gold": [
+      "D08"
+    ],
+    "why": "D08 lists the notification tray and the one-hour and one-day options."
+  },
+  {
+    "id": "H08",
+    "product": "Drift",
+    "role": "owner",
+    "as_of": "2026-05-31",
+    "en": "If one of our devices goes offline, how long does the system wait before it alerts someone?",
+    "zh": "如果有台设备离线了，系统要等多久才会发出提醒？",
+    "gold": [],
+    "why": "D05 is the only offline alert timing rule. Its June 1 start is still in the future."
+  },
+  {
+    "id": "H09",
+    "product": "Drift",
+    "role": "owner",
+    "as_of": "2026-04-02",
+    "en": "I'm updating our log importer. Which screen lets me pick a device for export, and which file format should the importer expect?",
+    "zh": "我在更新日志导入工具。导出时在哪个页面选设备？导入工具要能读取哪种文件格式？",
+    "gold": [
+      "D02"
+    ],
+    "why": "D02 is the active export guide and specifies the event center and JSONL."
+  },
+  {
+    "id": "H10",
+    "product": "Drift",
+    "role": "viewer",
+    "as_of": "2026-09-14",
+    "en": "Which two readings can I compare for each sensor in the calibration report?",
+    "zh": "在校准报告中，每个传感器都有哪两种读数可以对照？",
+    "gold": [
+      "D10"
+    ],
+    "why": "D10 names the reference and observed readings for each sensor."
+  },
+  {
+    "id": "H11",
+    "product": "Drift",
+    "role": "owner",
+    "as_of": "2025-03-20",
+    "en": "A few jobs have already started. If I pause the queue now, will those jobs keep running?",
+    "zh": "有几个任务已经开始了。现在暂停队列的话，这几个任务还会继续运行吗？",
+    "gold": [
+      "D11"
+    ],
+    "why": "D11 states that pausing the queue leaves running jobs in progress."
+  },
+  {
+    "id": "H12",
+    "product": "Drift",
+    "role": "viewer",
+    "as_of": "2026-07-08",
+    "en": "Will resetting the gateway wipe the labels we already put on it?",
+    "zh": "重置网关会清掉我们之前给它加的标签吗？",
+    "gold": [],
+    "why": "D20 is owner-only. D07 describes applying labels but says nothing about a reset."
+  },
+  {
+    "id": "H13",
+    "product": "Drift",
+    "role": "viewer",
+    "as_of": "2026-10-16",
+    "en": "A contractor isn't a member of this workspace. Can I share our dashboard with them?",
+    "zh": "有位外包同事还不是这个工作区的成员。我能把我们的仪表盘分享给对方吗？",
+    "gold": [
+      "D18"
+    ],
+    "why": "D18 limits dashboard sharing to members of the current workspace."
+  },
+  {
+    "id": "H14",
+    "product": "Loom",
+    "role": "owner",
+    "as_of": "2026-02-27",
+    "en": "How far back can I look up a device's battery history?",
+    "zh": "我最早能查到多久以前的设备电池历史记录？",
+    "gold": [],
+    "why": "D14 covers battery retention for Drift only. Neither Loom article provides a period."
+  },
+  {
+    "id": "H15",
+    "product": "Drift",
+    "role": "viewer",
+    "as_of": "2025-09-05",
+    "en": "I'd like to stop getting the weekly digest. Where do I turn it off, and when does the change take effect?",
+    "zh": "我不想再收每周摘要了。去哪里关闭？关掉后什么时候生效？",
+    "gold": [
+      "D09"
+    ],
+    "why": "D09 gives personal preferences as the location and the next cycle as the effective time."
+  },
+  {
+    "id": "H16",
+    "product": "Drift",
+    "role": "owner",
+    "as_of": "2026-07-08",
+    "en": "I need to reset a gateway. Which tab should I open, and will I have to add all its labels again?",
+    "zh": "我得重置一台网关。应该打开哪个选项卡？重置后标签都要重新添加吗？",
+    "gold": [
+      "D20"
+    ],
+    "why": "D20 allows owners to see the maintenance tab instructions and confirms labels survive."
+  },
+  {
+    "id": "H17",
+    "product": "Drift",
+    "role": "viewer",
+    "as_of": "2026-08-21",
+    "en": "After a device is retired, which of its event records are kept?",
+    "zh": "设备退役后，会保留它的哪些事件记录？",
+    "gold": [],
+    "why": "The only retirement rule is L02 for Loom. Drift has no retirement retention rule."
+  },
+  {
+    "id": "H18",
+    "product": "Loom",
+    "role": "owner",
+    "as_of": "2026-04-02",
+    "en": "I want to open our exported logs in a spreadsheet. Where do I get the file, and what format does it come in?",
+    "zh": "我想用电子表格打开导出的日志。去哪儿获取文件？导出来是什么格式？",
+    "gold": [
+      "L01"
+    ],
+    "why": "L01 describes the workspace history page and TSV for Loom log exports."
+  },
+  {
+    "id": "H19",
+    "product": "Drift",
+    "role": "viewer",
+    "as_of": "2026-06-02",
+    "en": "A device has been offline for eleven minutes. Has it passed the alert threshold, and who gets the alert?",
+    "zh": "有台设备已经离线十一分钟了。超过提醒阈值了吗？谁会收到提醒？",
+    "gold": [
+      "D05"
+    ],
+    "why": "D05 now applies. Eleven minutes exceeds ten minutes and the on-call group receives the alert."
+  },
+  {
+    "id": "H20",
+    "product": "Drift",
+    "role": "owner",
+    "as_of": "2026-01-10",
+    "en": "When notifications are unmuted, will I get a recap of what I missed while they were silenced?",
+    "zh": "通知解除静音后，我会收到一份静音期间错过的通知汇总吗？",
+    "gold": [],
+    "why": "D08 lists mute durations only. D09 covers a weekly digest, not a post-mute recap."
+  },
+  {
+    "id": "H21",
+    "product": "Drift",
+    "role": "owner",
+    "as_of": "2026-03-01",
+    "en": "A device has a fault. Where can I open a support ticket for it, and which identifier should I include?",
+    "zh": "有台设备出了故障。我可以从哪里提交工单？需要附上哪个编号？",
+    "gold": [
+      "D17"
+    ],
+    "why": "D17 directs users to fault details and specifies the device number."
+  },
+  {
+    "id": "H22",
+    "product": "Drift",
+    "role": "owner",
+    "as_of": "2025-12-03",
+    "en": "I'm handing my workspace over to a colleague. Where do I start, and how soon do they need to accept?",
+    "zh": "我要把工作区移交给同事。从哪里发起？对方需要在多久之内确认？",
+    "gold": [
+      "D03"
+    ],
+    "why": "D03 gives the workspace settings path and a one-day confirmation deadline for the recipient."
+  },
+  {
+    "id": "H23",
+    "product": "Drift",
+    "role": "owner",
+    "as_of": "2026-11-04",
+    "en": "Which currencies can I choose from when I download a copy of an invoice?",
+    "zh": "下载发票副本时，我可以选择哪些币种？",
+    "gold": [],
+    "why": "D21 explains invoice grouping and download location but gives no currency options."
+  },
+  {
+    "id": "H24",
+    "product": "Drift",
+    "role": "viewer",
+    "as_of": "2026-04-29",
+    "en": "I need a copy of an archived file. Which page has the download, and how long is the file kept?",
+    "zh": "我需要一份归档文件。哪个页面可以下载？文件会保留多长时间？",
+    "gold": [
+      "D06"
+    ],
+    "why": "D06 is still active and gives the monthly report page and thirty-day retention period."
+  }
+]

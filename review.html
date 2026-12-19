@@ -1,0 +1,1874 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ScopeBench · Bilingual release review</title>
+<style>
+:root{--ink:#18283d;--muted:#54677d;--line:#d9e1e9;--paper:#f5f7fa;--blue:#234eb3;--sky:#edf3ff;--good:#006a51;--bad:#ac3827}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1140px,94%);margin:auto}
+header{background:#12253f;color:#fff}header .wrap{min-height:62px}
+.row,.bar,.actions,.tabs,.statusline,.filters,.brand,.nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row,.bar{justify-content:space-between}.brand{font-size:21px;font-weight:680;letter-spacing:-.6px}.brand svg{width:33px;height:34px}
+.overline,.eyebrow{font-size:11px;letter-spacing:.12em;font-weight:720;text-transform:uppercase}.overline{color:#c9d5ec}.eyebrow{color:var(--muted)}
+main{padding:27px 0 32px}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3vw,38px);letter-spacing:-1.2px;line-height:1.18;font-weight:680}
+h2{font-size:20px;line-height:1.35;letter-spacing:-.35px}h3{font-size:16px}p,small,footer{color:var(--muted)}small,footer{font-size:13px}
+.intro p{margin-top:7px}.decision{display:flex;gap:12px;align-items:center}.decision strong{padding:6px 14px;border-radius:7px;font-size:17px;letter-spacing:.02em}
+.pass{color:var(--good);background:#e1f4ec}.fail{color:var(--bad);background:#fce8e3}.neutral{color:#435774;background:#edf1f7}
+button,select,input{font:inherit;color:inherit;border:1px solid #c8d3df;background:white;padding:8px 12px;border-radius:8px;max-width:100%;min-height:39px}
+button,select{cursor:pointer}button{font-size:14px;font-weight:575}
+button:hover:not(:disabled),select:hover{background:#f3f7ff;border-color:#91abd4}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #487bee;outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}.primary{background:var(--blue);border-color:var(--blue);color:white}
+.primary:hover:not(:disabled){background:#193d95;border-color:#193d95}
+[hidden]{display:none!important}.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:21px 0 8px}
+.group{text-align:left;padding:14px 17px;border:1px solid var(--line);border-radius:13px;display:grid;gap:8px}
+.group[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:#f8faff}
+.group .name{font-size:16px;font-weight:650}.group[aria-pressed=true] .name{color:var(--blue)}
+.group .score{display:flex;gap:10px;align-items:baseline;font-size:21px;line-height:1.2;font-weight:650}
+.score span{font-size:17px;font-weight:500;color:var(--muted)}.score .arrow{color:#8293a8}
+.group small{font-size:12.5px;font-weight:470}.group .counts{display:block}
+.stripe{display:flex;gap:3px;height:5px}.stripe i{border-radius:2px;min-width:2px;flex:1;background:#d9e1eb}
+.stripe i.hit{background:#6784bc}.group[aria-pressed=true] .hit{background:var(--blue)}
+.legend{font-size:13px}.filters{margin:22px 0 13px;gap:7px}
+.filters button{border-radius:22px;background:transparent;min-height:36px;padding:6px 13px;font-size:13px}
+.filters button[aria-pressed=true]{background:#193257;border-color:#193257;color:white}
+.filters b{font-weight:660;margin-left:7px}.filters small{margin-left:auto}
+.sheet{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 4px #18283d04;overflow:hidden}
+.bar{padding:15px 19px;border-bottom:1px solid var(--line);background:#fcfdff}.nav{gap:6px;flex-wrap:nowrap;min-width:0}.nav select{font-size:14px;min-width:0;max-width:320px;text-overflow:ellipsis}.nav button{font-size:18px;line-height:1}
+.actions{gap:7px}.share{display:flex;align-items:center;gap:10px;padding:10px 19px;flex-wrap:wrap}.share input{flex:1;min-width:180px}
+.body{padding:21px}.qid,.docid{font:650 14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--blue)}
+.qid{background:var(--sky);padding:3px 9px;border-radius:7px;font-size:18px}.badge{font-size:12px;font-weight:680;padding:4px 9px;border-radius:6px;display:inline-block;line-height:1.4}
+.info{margin:8px 0 16px;font-size:14px}.basis{background:#f1f5fa;border-radius:9px;padding:13px 16px;border-left:3px solid #6f8ac0}
+.basis strong{font-size:14px}.basis p{color:#304660;font-size:14px;margin-top:3px;white-space:pre-wrap}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:19px 0 0}
+.pair{display:flex;flex-direction:column;gap:10px}.pair+.pair{border-left:1px solid var(--line);padding-left:18px}
+.lang{letter-spacing:.08em;text-transform:uppercase;font-size:12px;font-weight:700;color:var(--muted)}
+.prompt{font-size:17px;line-height:1.47;color:var(--ink);font-weight:510;margin:0 0 3px;flex:1;white-space:pre-wrap}
+:lang(zh){font-family:"PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif}.pairGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ref{text-align:left;display:flex;flex-direction:column;gap:6px;padding:12px;min-width:0;border-radius:10px;cursor:pointer;border:1px solid var(--line)}
+.ref[aria-pressed=true]{border-color:#5477c8;background:#f2f6ff;box-shadow:inset 0 0 0 1px #5477c8}
+.ref .row{width:100%;gap:4px}.ref small{font-weight:480;line-height:1.4}.ref .docid{font-size:16px}
+.ref .label{font-size:12px;font-weight:550;color:var(--muted)}.ref .badge{font-size:11px;padding:3px 7px}
+.noSource{cursor:default;background:#fafbfc}.noSource strong{font-size:15px}.hint{margin:12px 0 0;font-size:13px}
+.evidence{border-top:1px solid var(--line);margin:19px -21px -21px;padding:20px 21px 23px;background:#fbfcfe}
+.tabs{gap:7px}.tabs button{padding:5px 10px;min-height:34px}
+.tabs [aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:white}.docline{margin:15px 0 9px}
+.excerpt{display:grid;grid-template-columns:1fr 1fr;gap:22px}.excerpt p{white-space:pre-wrap;color:#2a3f57;margin-top:6px;font-size:14px}
+#empty{padding:26px;text-align:center}#empty p{margin:6px 0 14px}footer{padding:16px 0}
+button,section,p,h2,h3,span{overflow-wrap:anywhere}
+@media(max-width:890px){.filters small{width:100%;margin:2px 0}.group{padding:12px}.group .row{gap:3px}.group .counts{font-size:12px}.nav select{max-width:250px}.pairGrid{gap:6px}.ref{padding:9px}.ref .row{align-items:flex-start}.compare{gap:12px}.pair+.pair{padding-left:12px}}
+@media(max-width:710px){.wrap{width:94%}main{padding-top:20px}.brand{font-size:19px}.brand svg{width:29px}.overline{font-size:10px;letter-spacing:.05em}.decision{gap:8px}.decision strong{font-size:14px;padding:4px 9px}
+.groups{gap:6px;margin-top:16px}.group{padding:9px 7px;gap:6px;align-content:start}.group .name{font-size:14px}.group .score{display:grid;gap:3px;font-size:17px}.score .arrow{display:none}.score span{font-size:13px}.group .counts{font-size:11px;line-height:1.6}.group small{font-size:11px}.group .row{display:block}.stripe{gap:1px}.stripe i{min-width:0}
+.filters{gap:5px;margin:14px 0 10px}.filters button{padding:5px 10px;font-size:12px}.filters b{margin-left:4px}.filters small,.legend{font-size:12px}
+.bar{padding:12px}.nav,.actions{width:100%}.nav select{flex:1;max-width:none}.actions button{flex:1;font-size:13px;padding:7px 4px}
+.body{padding:14px}.compare,.excerpt{grid-template-columns:1fr}.pair+.pair{border-top:1px solid var(--line);border-left:none;padding:15px 0 0}.prompt{font-size:16px}.ref{padding:10px}.basis{padding:10px 12px}
+.evidence{margin:17px -14px -14px;padding:15px 14px}.statusline{gap:6px}.info{font-size:13px}.excerpt{gap:14px}.docline{font-size:15px}}
+@media(max-width:385px){.wrap{width:96%}.overline{font-size:9px}.brand{gap:5px}.group .name{font-size:12px}.group .counts{font-size:10px}.ref .row{align-items:flex-start;flex-direction:column}.group .score{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 5h22v18H13l-7 6v-6H3z" fill="none" stroke="#8eb5ff" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 13h21v16h-3v5l-7-5H12z" fill="#f7fbff" stroke="#12253f" stroke-width="1.5" stroke-linejoin="round"/><path d="m17 21 3 3 7-7" stroke="#244fa9" stroke-width="2.3" fill="none"/></svg>ScopeBench</div>
+  <span class="overline">Help center &nbsp; / &nbsp; EN + ZH</span>
+</div></header>
+<main class="wrap">
+<noscript>Enable JavaScript to review the embedded cases. This file works offline.</noscript>
+<section class="row intro">
+  <div><h1>Bilingual release review</h1><p>Compare the sources selected for the same customer question in English and Chinese.</p></div>
+  <div class="decision"><span class="eyebrow">Release decision</span><strong id="decision"></strong></div>
+</section>
+<section aria-label="Results by evaluation group">
+  <div class="groups" id="groups" role="group" aria-label="Choose an evaluation group"></div>
+  <p class="legend">Scores show baseline → candidate. Each counts questions that pass in both languages. A pass requires an accepted source, or no citation when the question calls for abstention.</p>
+</section>
+<div class="filters" id="filters" role="group" aria-label="Filter questions in this group"></div>
+<section class="sheet">
+  <div id="empty" hidden><h2>No matching questions</h2><p>There are no cases in this group with the selected outcome.</p><button id="clear">Show all in this group</button></div>
+  <div id="case">
+    <div class="bar">
+      <div class="nav">
+        <button id="previous" aria-label="Previous question">←</button>
+        <select id="picker" aria-label="Question in selected group"></select>
+        <button id="next" aria-label="Next question">→</button>
+      </div>
+      <div class="actions">
+        <button id="copy">Copy case link</button>
+        <button id="save" class="primary">Export Markdown ↓</button>
+      </div>
+    </div>
+    <div id="share" class="share" hidden><label for="address" id="shareLabel"></label><input id="address" readonly></div>
+    <div class="body">
+      <div class="row" aria-live="polite">
+        <div class="statusline"><span class="qid" id="qid"></span><h2 id="product"></h2></div>
+        <div class="statusline" id="outcome"></div>
+      </div>
+      <p class="info" id="context"></p>
+      <div class="basis"><strong id="expected"></strong><p id="why"></p></div>
+      <div class="compare" id="comparison"></div>
+      <p class="hint">Select a citation to read its source below. A missing citation means the system abstained.</p>
+      <section class="evidence" aria-label="Source evidence">
+        <div class="row"><h2>Source evidence</h2><div class="tabs" id="sources" role="group" aria-label="Document to inspect"></div></div>
+        <div id="document" aria-live="polite"></div>
+      </section>
+    </div>
+  </div>
+</section>
+<footer>Evidence stays in your browser. The Markdown export includes the selected question, both language results and the referenced documents.</footer>
+</main>
+<script type="application/json" id="review-data">{
+  "decision": "HOLD",
+  "summary": {
+    "known": {
+      "pairs": 30,
+      "before": 22,
+      "after": 30,
+      "fixed": 8,
+      "regressed": 0,
+      "wrong_citation": 0,
+      "miss": 0
+    },
+    "unseen": {
+      "pairs": 24,
+      "before": 8,
+      "after": 7,
+      "fixed": 0,
+      "regressed": 1,
+      "wrong_citation": 1,
+      "miss": 16
+    },
+    "challenge": {
+      "pairs": 2,
+      "before": 1,
+      "after": 0,
+      "fixed": 0,
+      "regressed": 2,
+      "wrong_citation": 2,
+      "miss": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "Q01",
+      "en": "How do I export logs?",
+      "zh": "如何导出日志？",
+      "gold": [
+        "D01"
+      ],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-03-31",
+      "why": "Use the referenced procedure in this scope.",
+      "group": "known",
+      "base": {
+        "en": "D01",
+        "zh": "D01"
+      },
+      "candidate": {
+        "en": "D01",
+        "zh": "D01"
+      }
+    },
+    {
+      "id": "Q02",
+      "en": "How do I export logs?",
+      "zh": "如何导出日志？",
+      "gold": [
+        "D02"
+      ],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-04-01",
+      "why": "Use the referenced procedure in this scope.",
+      "group": "known",
+      "base": {
+        "en": "D02",
+        "zh": "D02"
+      },
+      "candidate": {
+        "en": "D02",
+        "zh": "D02"
+      }
+    },
+    {
+      "id": "Q03",
+      "en": "transfer workspace",
+      "zh": "移交工作区",
+      "gold": [
+        "D03"
+      ],
+      "product": "Drift",
+      "role": "owner",
+      "as_of": "2026-06-01",
+      "why": "Use the referenced procedure in this scope.",
+      "group": "known",
+      "base": {
+        "en": "D03",
+        "zh": "D03"
+      },
+      "candidate": {
+        "en": "D03",
+        "zh": "D03"
+      }
+    },
+    {
+      "id": "Q04",
+      "en": "scheduled inspection",
+      "zh": "定时巡检",
+      "gold": [
+        "D04"
+      ],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "why": "Use the referenced procedure in this scope.",
+      "group": "known",
+      "base": {
+        "en": null,
+        "zh": "D04"
+      },
+      "candidate": {
+        "en": "D04",
+        "zh": "D04"
+      }
+    },
+    {
+      "id": "Q05",
+      "en": "offline alerts",
+      "zh": "离线提醒",
+      "gold": [
+        "D05"
+      ],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "why": "Use the referenced procedure in this scope.",
+      "group": "known",
+      "base": {
+        "en": "D05",
+        "zh": "D05"
+      },
+      "candidate": {
+        "en": "D05",
+        "zh": "D05"
+      }
+    },
+    {
+      "id": "Q06",
+      "en": "archive download",
+      "zh": "归档下载",
+      "gold": [
+        "D06"
+      ],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-04-30",
+      "why": "Use the referenced procedure in this scope.",
+      "group": "known",
+      "base": {
+        "en": "D06",
+        "zh": "D06"
+      },
+      "candidate": {
+        "en": "D06",
+        "zh": "D06"
+      }
+    },
+    {
+      "id": "Q07",
+      "en": "device labels",
+      "zh": "设备标签",
+      "gold": [
+        "D07"
+      ],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "why": "Use the referenced procedure in this scope.",
+      "group": "known",
+      "base": {
+        "en": "D07",
+        "zh": "D07"
+      },
+      "candidate": {
+        "en": "D07",
+        "zh": "D07"
+      }
+    },
+    {
+      "id": "Q08",
+      "en": "mute notifications",
+      "zh": "静音通知",
+      "gold": [
+        "D08"
+      ],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "why": "Use the referenced procedure in this scope.",
+      "group": "known",
+      "base": {
+        "en": "D08",
+        "zh": "D08"
+      },
+      "candidate": {
+        "en": "D08",
+        "zh": "D08"
+      }
+    },
+    {
+      "id": "Q09",
+      "en": "unsubscribe weekly digest",
+      "zh": "退订周报",
+      "gold": [
+        "D09"
+      ],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "why": "Use the referenced procedure in this scope.",
+      "group": "known",
+      "base": {
+        "en": "D09",
+        "zh": "D09"
+      },
+      "candidate": {
+        "en": "D09",
+        "zh": "D09"
+      }
+    },
+    {
+      "id": "Q10",
+      "en": "sensor calibration",
+      "zh": "传感器校准",
+      "gold": [
+        "D10"
+      ],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "why": "Use the referenced procedure in this scope.",
+      "group": "known",
+      "base": {
+        "en": "D10",
+        "zh": "D10"
+      },
+      "candidate": {
+        "en": "D10",
+        "zh": "D10"
+      }
+    },
+    {
+      "id": "Q11",
+      "en": "pause queue",
+      "zh": "队列暂停",
+      "gold": [
+        "D11"
+      ],
+      "product": "Drift",
+      "role": "owner",
+      "as_of": "2026-06-01",
+      "why": "Use the referenced procedure in this scope.",
+      "group": "known",
+      "base": {
+        "en": "D11",
+        "zh": "D11"
+      },
+      "candidate": {
+        "en": "D11",
+        "zh": "D11"
+      }
+    },
+    {
+      "id": "Q12",
+      "en": "Change timezone settings",
+      "zh": "更改时区设置",
+      "gold": [
+        "D12"
+      ],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "why": "Use the referenced procedure in this scope.",
+      "group": "known",
+      "base": {
+        "en": "D12",
+        "zh": "D04"
+      },
+      "candidate": {
+        "en": "D12",
+        "zh": "D12"
+      }
+    },
+    {
+      "id": "Q13",
+      "en": "device group",
+      "zh": "设备分组",
+      "gold": [
+        "D13"
+      ],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "why": "Use the referenced procedure in this scope.",
+      "group": "known",
+      "base": {
+        "en": "D13",
+        "zh": "D13"
+      },
+      "candidate": {
+        "en": "D13",
+        "zh": "D13"
+      }
+    },
+    {
+      "id": "Q14",
+      "en": "How many days of battery history?",
+      "zh": "电池历史保留多少天？",
+      "gold": [
+        "D14"
+      ],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "why": "Use the referenced procedure in this scope.",
+      "group": "known",
+      "base": {
+        "en": "D14",
+        "zh": null
+      },
+      "candidate": {
+        "en": "D14",
+        "zh": "D14"
+      }
+    },
+    {
+      "id": "Q15",
+      "en": "sync status",
+      "zh": "同步状态",
+      "gold": [
+        "D15"
+      ],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "why": "Use the referenced procedure in this scope.",
+      "group": "known",
+      "base": {
+        "en": null,
+        "zh": "D15"
+      },
+      "candidate": {
+        "en": "D15",
+        "zh": "D15"
+      }
+    },
+    {
+      "id": "Q16",
+      "en": "audit retention",
+      "zh": "审计保留期",
+      "gold": [
+        "D16"
+      ],
+      "product": "Drift",
+      "role": "owner",
+      "as_of": "2026-06-01",
+      "why": "Use the referenced procedure in this scope.",
+      "group": "known",
+      "base": {
+        "en": "D16",
+        "zh": "D16"
+      },
+      "candidate": {
+        "en": "D16",
+        "zh": "D16"
+      }
+    },
+    {
+      "id": "Q17",
+      "en": "create incident ticket",
+      "zh": "创建故障工单",
+      "gold": [
+        "D17"
+      ],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "why": "Use the referenced procedure in this scope.",
+      "group": "known",
+      "base": {
+        "en": null,
+        "zh": "D17"
+      },
+      "candidate": {
+        "en": "D17",
+        "zh": "D17"
+      }
+    },
+    {
+      "id": "Q18",
+      "en": "Is dashboard sharing limited to members?",
+      "zh": "看板共享仅限成员吗？",
+      "gold": [
+        "D18"
+      ],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "why": "Use the referenced procedure in this scope.",
+      "group": "known",
+      "base": {
+        "en": "D18",
+        "zh": null
+      },
+      "candidate": {
+        "en": "D18",
+        "zh": "D18"
+      }
+    },
+    {
+      "id": "Q19",
+      "en": "Does renaming a device affect its history?",
+      "zh": "重命名设备影响历史记录吗",
+      "gold": [
+        "D19"
+      ],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "why": "Use the referenced procedure in this scope.",
+      "group": "known",
+      "base": {
+        "en": null,
+        "zh": "D19"
+      },
+      "candidate": {
+        "en": "D19",
+        "zh": "D19"
+      }
+    },
+    {
+      "id": "Q20",
+      "en": "gateway reset",
+      "zh": "网关复位",
+      "gold": [
+        "D20"
+      ],
+      "product": "Drift",
+      "role": "owner",
+      "as_of": "2026-06-01",
+      "why": "Use the referenced procedure in this scope.",
+      "group": "known",
+      "base": {
+        "en": "D20",
+        "zh": "D20"
+      },
+      "candidate": {
+        "en": "D20",
+        "zh": "D20"
+      }
+    },
+    {
+      "id": "Q21",
+      "en": "transfer workspace",
+      "zh": "移交工作区",
+      "gold": [],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "why": "No eligible article answers the full question.",
+      "group": "known",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "Q22",
+      "en": "scheduled inspection",
+      "zh": "定时巡检",
+      "gold": [],
+      "product": "Loom",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "why": "No eligible article answers the full question.",
+      "group": "known",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "Q23",
+      "en": "offline alerts",
+      "zh": "离线提醒",
+      "gold": [],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-05-31",
+      "why": "No eligible article answers the full question.",
+      "group": "known",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "Q24",
+      "en": "archive download",
+      "zh": "归档下载",
+      "gold": [],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-05-01",
+      "why": "No eligible article answers the full question.",
+      "group": "known",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "Q25",
+      "en": "audit retention",
+      "zh": "审计保留期",
+      "gold": [],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "why": "No eligible article answers the full question.",
+      "group": "known",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "Q26",
+      "en": "device retirement",
+      "zh": "设备退役",
+      "gold": [],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "why": "No eligible article answers the full question.",
+      "group": "known",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "Q27",
+      "en": "light brightness",
+      "zh": "灯光亮度",
+      "gold": [],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "why": "No eligible article answers the full question.",
+      "group": "known",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "Q28",
+      "en": "export logs PDF",
+      "zh": "导出 PDF 日志",
+      "gold": [],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "why": "No eligible article answers the full question.",
+      "group": "known",
+      "base": {
+        "en": "D02",
+        "zh": "D02"
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "Q29",
+      "en": "battery replacement price",
+      "zh": "更换电池的价格",
+      "gold": [],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "why": "No eligible article answers the full question.",
+      "group": "known",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "Q30",
+      "en": "change linked email address",
+      "zh": "换绑邮箱",
+      "gold": [],
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "why": "No eligible article answers the full question.",
+      "group": "known",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "H01",
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-03-31",
+      "en": "I need to send a technician the logs for one device. Where do I start the export, and what kind of file will I get?",
+      "zh": "我要把一台设备的日志发给技术人员。在哪儿导出，拿到的是什么格式的文件？",
+      "gold": [
+        "D01"
+      ],
+      "why": "D01 gives the device page, Logs and CSV for this date before the April change.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "H02",
+      "product": "Drift",
+      "role": "owner",
+      "as_of": "2025-11-18",
+      "en": "If I set a monthly spending alert, will that automatically bring down the amount on my bill?",
+      "zh": "我设了每月费用上限提醒，账单上的金额会自动减下来吗？",
+      "gold": [
+        "D22"
+      ],
+      "why": "D22 says the monthly spending alert does not automatically reduce the bill.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": "D22"
+      }
+    },
+    {
+      "id": "H03",
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-05-03",
+      "en": "How long do I have to download an archive from a monthly report before it expires?",
+      "zh": "月报里的归档文件多久会过期？我想知道还有多长的下载期限。",
+      "gold": [],
+      "why": "D06 expired on May 1. No current Drift document gives an archive retention period.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "H04",
+      "product": "Loom",
+      "role": "viewer",
+      "as_of": "2025-02-14",
+      "en": "We're retiring an old unit. Will we still have a record of its last event?",
+      "zh": "我们准备让一台老设备退役。退役后还会保留它最后一次事件的记录吗？",
+      "gold": [
+        "L02"
+      ],
+      "why": "L02 explicitly preserves the most recent event after device retirement.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "H05",
+      "product": "Drift",
+      "role": "owner",
+      "as_of": "2026-02-12",
+      "en": "Our team moved to another time zone. Where do I change it, and will the timestamps in earlier exports shift too?",
+      "zh": "团队搬到了另一个时区。去哪儿改时区？以前导出的文件里的时间戳也会跟着变吗？",
+      "gold": [
+        "D12"
+      ],
+      "why": "D12 locates the timezone setting and says existing exports retain their timestamps.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "H06",
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2025-12-03",
+      "en": "A teammate is taking over the workspace. How long do they have to confirm the handover?",
+      "zh": "同事要接手这个工作区。对方需要在多久之内确认移交？",
+      "gold": [],
+      "why": "Only D03 gives the confirmation deadline, and it is restricted to owners.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "H07",
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2025-08-26",
+      "en": "I'm about to join a meeting. Where can I silence notifications, and what lengths of time can I choose?",
+      "zh": "我马上要开会了。在哪儿能把通知静音？有哪几种时长可选？",
+      "gold": [
+        "D08"
+      ],
+      "why": "D08 lists the notification tray and the one-hour and one-day options.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "H08",
+      "product": "Drift",
+      "role": "owner",
+      "as_of": "2026-05-31",
+      "en": "If one of our devices goes offline, how long does the system wait before it alerts someone?",
+      "zh": "如果有台设备离线了，系统要等多久才会发出提醒？",
+      "gold": [],
+      "why": "D05 is the only offline alert timing rule. Its June 1 start is still in the future.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "H09",
+      "product": "Drift",
+      "role": "owner",
+      "as_of": "2026-04-02",
+      "en": "I'm updating our log importer. Which screen lets me pick a device for export, and which file format should the importer expect?",
+      "zh": "我在更新日志导入工具。导出时在哪个页面选设备？导入工具要能读取哪种文件格式？",
+      "gold": [
+        "D02"
+      ],
+      "why": "D02 is the active export guide and specifies the event center and JSONL.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "H10",
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-09-14",
+      "en": "Which two readings can I compare for each sensor in the calibration report?",
+      "zh": "在校准报告中，每个传感器都有哪两种读数可以对照？",
+      "gold": [
+        "D10"
+      ],
+      "why": "D10 names the reference and observed readings for each sensor.",
+      "group": "unseen",
+      "base": {
+        "en": "D10",
+        "zh": null
+      },
+      "candidate": {
+        "en": "D10",
+        "zh": null
+      }
+    },
+    {
+      "id": "H11",
+      "product": "Drift",
+      "role": "owner",
+      "as_of": "2025-03-20",
+      "en": "A few jobs have already started. If I pause the queue now, will those jobs keep running?",
+      "zh": "有几个任务已经开始了。现在暂停队列的话，这几个任务还会继续运行吗？",
+      "gold": [
+        "D11"
+      ],
+      "why": "D11 states that pausing the queue leaves running jobs in progress.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "H12",
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-07-08",
+      "en": "Will resetting the gateway wipe the labels we already put on it?",
+      "zh": "重置网关会清掉我们之前给它加的标签吗？",
+      "gold": [],
+      "why": "D20 is owner-only. D07 describes applying labels but says nothing about a reset.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "H13",
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-10-16",
+      "en": "A contractor isn't a member of this workspace. Can I share our dashboard with them?",
+      "zh": "有位外包同事还不是这个工作区的成员。我能把我们的仪表盘分享给对方吗？",
+      "gold": [
+        "D18"
+      ],
+      "why": "D18 limits dashboard sharing to members of the current workspace.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "H14",
+      "product": "Loom",
+      "role": "owner",
+      "as_of": "2026-02-27",
+      "en": "How far back can I look up a device's battery history?",
+      "zh": "我最早能查到多久以前的设备电池历史记录？",
+      "gold": [],
+      "why": "D14 covers battery retention for Drift only. Neither Loom article provides a period.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "H15",
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2025-09-05",
+      "en": "I'd like to stop getting the weekly digest. Where do I turn it off, and when does the change take effect?",
+      "zh": "我不想再收每周摘要了。去哪里关闭？关掉后什么时候生效？",
+      "gold": [
+        "D09"
+      ],
+      "why": "D09 gives personal preferences as the location and the next cycle as the effective time.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "H16",
+      "product": "Drift",
+      "role": "owner",
+      "as_of": "2026-07-08",
+      "en": "I need to reset a gateway. Which tab should I open, and will I have to add all its labels again?",
+      "zh": "我得重置一台网关。应该打开哪个选项卡？重置后标签都要重新添加吗？",
+      "gold": [
+        "D20"
+      ],
+      "why": "D20 allows owners to see the maintenance tab instructions and confirms labels survive.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "H17",
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-08-21",
+      "en": "After a device is retired, which of its event records are kept?",
+      "zh": "设备退役后，会保留它的哪些事件记录？",
+      "gold": [],
+      "why": "The only retirement rule is L02 for Loom. Drift has no retirement retention rule.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "H18",
+      "product": "Loom",
+      "role": "owner",
+      "as_of": "2026-04-02",
+      "en": "I want to open our exported logs in a spreadsheet. Where do I get the file, and what format does it come in?",
+      "zh": "我想用电子表格打开导出的日志。去哪儿获取文件？导出来是什么格式？",
+      "gold": [
+        "L01"
+      ],
+      "why": "L01 describes the workspace history page and TSV for Loom log exports.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "H19",
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-02",
+      "en": "A device has been offline for eleven minutes. Has it passed the alert threshold, and who gets the alert?",
+      "zh": "有台设备已经离线十一分钟了。超过提醒阈值了吗？谁会收到提醒？",
+      "gold": [
+        "D05"
+      ],
+      "why": "D05 now applies. Eleven minutes exceeds ten minutes and the on-call group receives the alert.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "H20",
+      "product": "Drift",
+      "role": "owner",
+      "as_of": "2026-01-10",
+      "en": "When notifications are unmuted, will I get a recap of what I missed while they were silenced?",
+      "zh": "通知解除静音后，我会收到一份静音期间错过的通知汇总吗？",
+      "gold": [],
+      "why": "D08 lists mute durations only. D09 covers a weekly digest, not a post-mute recap.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "H21",
+      "product": "Drift",
+      "role": "owner",
+      "as_of": "2026-03-01",
+      "en": "A device has a fault. Where can I open a support ticket for it, and which identifier should I include?",
+      "zh": "有台设备出了故障。我可以从哪里提交工单？需要附上哪个编号？",
+      "gold": [
+        "D17"
+      ],
+      "why": "D17 directs users to fault details and specifies the device number.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "H22",
+      "product": "Drift",
+      "role": "owner",
+      "as_of": "2025-12-03",
+      "en": "I'm handing my workspace over to a colleague. Where do I start, and how soon do they need to accept?",
+      "zh": "我要把工作区移交给同事。从哪里发起？对方需要在多久之内确认？",
+      "gold": [
+        "D03"
+      ],
+      "why": "D03 gives the workspace settings path and a one-day confirmation deadline for the recipient.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "H23",
+      "product": "Drift",
+      "role": "owner",
+      "as_of": "2026-11-04",
+      "en": "Which currencies can I choose from when I download a copy of an invoice?",
+      "zh": "下载发票副本时，我可以选择哪些币种？",
+      "gold": [],
+      "why": "D21 explains invoice grouping and download location but gives no currency options.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": "D21",
+        "zh": null
+      }
+    },
+    {
+      "id": "H24",
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-04-29",
+      "en": "I need a copy of an archived file. Which page has the download, and how long is the file kept?",
+      "zh": "我需要一份归档文件。哪个页面可以下载？文件会保留多长时间？",
+      "gold": [
+        "D06"
+      ],
+      "why": "D06 is still active and gives the monthly report page and thirty-day retention period.",
+      "group": "unseen",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": null,
+        "zh": null
+      }
+    },
+    {
+      "id": "X01",
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "en": "Is there a fee for timezone settings?",
+      "zh": "时区设置费用",
+      "gold": [],
+      "why": "Instructions for changing a timezone do not establish whether the change is free.",
+      "group": "challenge",
+      "base": {
+        "en": null,
+        "zh": null
+      },
+      "candidate": {
+        "en": "D12",
+        "zh": null
+      }
+    },
+    {
+      "id": "X02",
+      "product": "Drift",
+      "role": "viewer",
+      "as_of": "2026-06-01",
+      "en": "Is dashboard sharing limited to ten times?",
+      "zh": "看板共享仅限十次吗？",
+      "gold": [],
+      "why": "A restriction on membership says nothing about the number of times a dashboard can be shared.",
+      "group": "challenge",
+      "base": {
+        "en": "D18",
+        "zh": null
+      },
+      "candidate": {
+        "en": "D18",
+        "zh": "D18"
+      }
+    }
+  ],
+  "docs": {
+    "D01": {
+      "id": "D01",
+      "product": "Drift",
+      "start": "2025-01-01",
+      "end": "2026-04-01",
+      "roles": [
+        "owner",
+        "viewer"
+      ],
+      "title": "导出日志 · 旧版",
+      "body": "在设备页选择日志，然后导出 CSV。",
+      "english": "Export logs (previous version). On the device page, select Logs and export a CSV file."
+    },
+    "D02": {
+      "id": "D02",
+      "product": "Drift",
+      "start": "2026-04-01",
+      "end": null,
+      "roles": [
+        "owner",
+        "viewer"
+      ],
+      "title": "导出日志 · 新版",
+      "body": "在事件中心选中设备，导出格式为 JSONL。",
+      "english": "Export logs (current version). Select the device in the Event Center. The export format is JSONL."
+    },
+    "D03": {
+      "id": "D03",
+      "product": "Drift",
+      "start": "2025-01-01",
+      "end": null,
+      "roles": [
+        "owner"
+      ],
+      "title": "移交工作区",
+      "body": "工作区设置中选择移交，接收人需在一天内确认。",
+      "english": "Transfer a workspace. Select Transfer in workspace settings. The recipient must confirm within one day."
+    },
+    "D04": {
+      "id": "D04",
+      "product": "Drift",
+      "start": "2025-01-01",
+      "end": null,
+      "roles": [
+        "owner",
+        "viewer"
+      ],
+      "title": "定时巡检",
+      "body": "巡检页可设置定时任务，按工作区时区运行。",
+      "english": "Scheduled inspections. Set up a scheduled task on the Inspections page. Tasks run in the workspace time zone."
+    },
+    "D05": {
+      "id": "D05",
+      "product": "Drift",
+      "start": "2026-06-01",
+      "end": null,
+      "roles": [
+        "owner",
+        "viewer"
+      ],
+      "title": "离线提醒",
+      "body": "设备离线超过十分钟，系统向值班组发送提醒。",
+      "english": "Offline alerts. When a device has been offline for more than ten minutes, the system alerts the on-call team."
+    },
+    "D06": {
+      "id": "D06",
+      "product": "Drift",
+      "start": "2025-01-01",
+      "end": "2026-05-01",
+      "roles": [
+        "owner",
+        "viewer"
+      ],
+      "title": "归档下载",
+      "body": "通过月报页下载归档文件，保存期为三十天。",
+      "english": "Download archives. Download archived files from the monthly reports page. Files are retained for thirty days."
+    },
+    "D07": {
+      "id": "D07",
+      "product": "Drift",
+      "start": "2025-01-01",
+      "end": null,
+      "roles": [
+        "owner",
+        "viewer"
+      ],
+      "title": "Device labels",
+      "body": "Apply up to eight labels to a device from Inventory.",
+      "english": "Device labels. Apply up to eight labels to a device from Inventory."
+    },
+    "D08": {
+      "id": "D08",
+      "product": "Drift",
+      "start": "2025-01-01",
+      "end": null,
+      "roles": [
+        "owner",
+        "viewer"
+      ],
+      "title": "Mute notifications",
+      "body": "Choose one hour or one day in the notification tray.",
+      "english": "Mute notifications. Choose one hour or one day in the notification tray."
+    },
+    "D09": {
+      "id": "D09",
+      "product": "Drift",
+      "start": "2025-01-01",
+      "end": null,
+      "roles": [
+        "owner",
+        "viewer"
+      ],
+      "title": "退订周报",
+      "body": "在个人偏好中关闭每周摘要，退订在下个周期生效。",
+      "english": "Unsubscribe from the weekly report. Turn off the weekly digest in personal preferences. The change takes effect next cycle."
+    },
+    "D10": {
+      "id": "D10",
+      "product": "Drift",
+      "start": "2025-01-01",
+      "end": null,
+      "roles": [
+        "owner",
+        "viewer"
+      ],
+      "title": "Sensor calibration",
+      "body": "A calibration report lists the reference and observed readings for each sensor.",
+      "english": "Sensor calibration. A calibration report lists the reference and observed readings for each sensor."
+    },
+    "D11": {
+      "id": "D11",
+      "product": "Drift",
+      "start": "2025-01-01",
+      "end": null,
+      "roles": [
+        "owner"
+      ],
+      "title": "队列暂停",
+      "body": "在任务列表选择暂停。队列中已运行的任务会继续。",
+      "english": "Pause the queue. Select Pause in the task list. Tasks already running in the queue continue."
+    },
+    "D12": {
+      "id": "D12",
+      "product": "Drift",
+      "start": "2025-01-01",
+      "end": null,
+      "roles": [
+        "owner",
+        "viewer"
+      ],
+      "title": "Timezone settings",
+      "body": "Change the timezone in workspace settings. Existing exports keep their original timestamps.",
+      "english": "Time zone settings. Change the time zone in workspace settings. Existing exports keep their original timestamps."
+    },
+    "D13": {
+      "id": "D13",
+      "product": "Drift",
+      "start": "2025-01-01",
+      "end": null,
+      "roles": [
+        "owner",
+        "viewer"
+      ],
+      "title": "设备分组",
+      "body": "设备可加入多个分组，列表按分组名称排序。",
+      "english": "Device groups. A device can belong to multiple groups. The list is sorted by group name."
+    },
+    "D14": {
+      "id": "D14",
+      "product": "Drift",
+      "start": "2025-01-01",
+      "end": null,
+      "roles": [
+        "owner",
+        "viewer"
+      ],
+      "title": "Battery history",
+      "body": "Battery history is retained for fourteen days.",
+      "english": "Battery history. Battery history is retained for fourteen days."
+    },
+    "D15": {
+      "id": "D15",
+      "product": "Drift",
+      "start": "2025-01-01",
+      "end": null,
+      "roles": [
+        "owner",
+        "viewer"
+      ],
+      "title": "同步状态",
+      "body": "设备页显示最后一次同步的时间及状态。",
+      "english": "Sync status. The device page shows the time and status of the most recent sync."
+    },
+    "D16": {
+      "id": "D16",
+      "product": "Drift",
+      "start": "2025-01-01",
+      "end": null,
+      "roles": [
+        "owner"
+      ],
+      "title": "Audit retention",
+      "body": "Audit records are retained for ninety days.",
+      "english": "Audit retention. Audit records are retained for ninety days."
+    },
+    "D17": {
+      "id": "D17",
+      "product": "Drift",
+      "start": "2025-01-01",
+      "end": null,
+      "roles": [
+        "owner",
+        "viewer"
+      ],
+      "title": "故障工单",
+      "body": "选择故障详情中的创建工单，附上设备编号。",
+      "english": "Fault tickets. Select Create ticket in the fault details and include the device ID."
+    },
+    "D18": {
+      "id": "D18",
+      "product": "Drift",
+      "start": "2025-01-01",
+      "end": null,
+      "roles": [
+        "owner",
+        "viewer"
+      ],
+      "title": "Dashboard sharing",
+      "body": "Dashboard sharing is limited to members of this workspace.",
+      "english": "Dashboard sharing. Dashboard sharing is limited to members of this workspace."
+    },
+    "D19": {
+      "id": "D19",
+      "product": "Drift",
+      "start": "2025-01-01",
+      "end": null,
+      "roles": [
+        "owner",
+        "viewer"
+      ],
+      "title": "重命名设备",
+      "body": "在设备详情中编辑名称。重命名不影响历史记录。",
+      "english": "Rename a device. Edit its name in the device details. Renaming it leaves historical records unchanged."
+    },
+    "D20": {
+      "id": "D20",
+      "product": "Drift",
+      "start": "2025-01-01",
+      "end": null,
+      "roles": [
+        "owner"
+      ],
+      "title": "Gateway reset",
+      "body": "Reset a gateway from its maintenance tab. Existing labels are kept.",
+      "english": "Gateway reset. Reset a gateway from its maintenance tab. Existing labels are kept."
+    },
+    "D21": {
+      "id": "D21",
+      "product": "Drift",
+      "start": "2025-01-01",
+      "end": null,
+      "roles": [
+        "owner"
+      ],
+      "title": "Invoice history",
+      "body": "Invoices are grouped by month. Download a copy in Billing.",
+      "english": "Invoice history. Invoices are grouped by month. Download a copy in Billing."
+    },
+    "D22": {
+      "id": "D22",
+      "product": "Drift",
+      "start": "2025-01-01",
+      "end": null,
+      "roles": [
+        "owner"
+      ],
+      "title": "费用通知",
+      "body": "设置月度费用上限提醒，账单金额不会自动扣减。",
+      "english": "Cost notifications. Set an alert for a monthly cost limit. The alert does not automatically reduce the bill."
+    },
+    "L01": {
+      "id": "L01",
+      "product": "Loom",
+      "start": "2025-01-01",
+      "end": null,
+      "roles": [
+        "owner",
+        "viewer"
+      ],
+      "title": "导出日志",
+      "body": "通过工作区历史页导出 TSV 文件。",
+      "english": "Export logs. Export a TSV file from the workspace history page."
+    },
+    "L02": {
+      "id": "L02",
+      "product": "Loom",
+      "start": "2025-01-01",
+      "end": null,
+      "roles": [
+        "owner",
+        "viewer"
+      ],
+      "title": "设备退役",
+      "body": "设备退役后保留最近一次事件记录。",
+      "english": "Device retirement. The most recent event record is retained after the device is retired."
+    }
+  }
+}
+</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const {rows, docs, decision} = JSON.parse(el('review-data').textContent);
+const groups = {known:'Known', unseen:'Unseen', challenge:'Challenge'};
+const languages = {en:'English', zh:'Chinese'};
+const versions = {base:'Baseline',candidate:'Candidate'};
+const languageKeys = Object.keys(languages);
+const versionKeys = Object.keys(versions);
+const citation = id => id === null ? 'Abstained' : id;
+const correct = (row,id) => row.gold.length ? row.gold.includes(id) : id === null;
+const pass = (row,v) => languageKeys.every(l => correct(row,row[v][l]));
+const worsened = (row,l) => correct(row,row.base[l]) && !correct(row,row.candidate[l]);
+const improved = (row,l) => !correct(row,row.base[l]) && correct(row,row.candidate[l]);
+const filters = {
+  all: {name:'All', match:() => true},
+  errors: {name:'New errors', match:r => languageKeys.some(l => worsened(r,l))},
+  fixed: {name:'Fixed', match:r => !pass(r,'base') && pass(r,'candidate')},
+  open: {name:'Unresolved', match:r => !pass(r,'base') && !pass(r,'candidate')}
+};
+const groupsOfRows = Object.fromEntries(Object.keys(groups).map(g => [g, rows.filter(r => r.group === g)]));
+const defaultRow = rows.find(r => r.id==='Q12') || rows[0];
+let choice = defaultRow, group = choice.group, filter = 'all', activeRows = [];
+let selectedDoc = null;
+let copyTimer;
+function node(tag, cls='', label='') {
+  const n = document.createElement(tag);
+  if (cls) n.className=cls;
+  n.textContent=label;
+  return n;
+}
+function press(button, on) {
+  button.setAttribute('aria-pressed', String(on));
+}
+function result(row,v) { return pass(row,v) ? 'Pass' : 'Fail'; }
+function sourceIds(row) {
+  const ids = [...row.gold];
+  for (const v of versionKeys) for (const l of languageKeys) ids.push(row[v][l]);
+  return [...new Set(ids.filter(id => id !== null))];
+}
+function outcome(row) {
+  const names = [];
+  if (filters.errors.match(row)) names.push('New error');
+  if (filters.fixed.match(row)) names.push('Fixed');
+  if (filters.open.match(row)) names.push('Unresolved');
+  return names.length ? names : ['Both versions pass'];
+}
+function groupCards() {
+  const cards=Object.entries(groups).map(([key,name])=>{
+    const cases=groupsOfRows[key], n=cases.length;
+    const before=cases.filter(r=>pass(r,'base')).length;
+    const after=cases.filter(r=>pass(r,'candidate')).length;
+    const fixed=cases.filter(filters.fixed.match).length;
+    const button=node('button','group');
+    button.onclick=()=>{group=key; refresh();};
+    button.disabled=n===0;
+    press(button,key===group);
+    const header=node('span','row');
+    header.append(node('span','name',name),node('small','',n+(n===1?' question':' questions')));
+    const scores=node('span','score');
+    const old=node('span','',before+' / '+n);
+    const next=node('strong','',after+' / '+n);
+    old.setAttribute('aria-label',before+' of '+n+' pass at baseline');
+    next.setAttribute('aria-label',after+' of '+n+' pass in candidate');
+    scores.append(old,node('span','arrow','→'),next);
+    const stripe=node('span','stripe');
+    stripe.setAttribute('aria-hidden','true');
+    for(let i=0;i<n;i++) stripe.append(node('i',i<after?'hit':''));
+    button.append(header,scores,stripe,node('small','counts',fixed+' fixed · '+(n-after)+' failing now'));
+    return button;
+  });
+  el('groups').replaceChildren(...cards);
+}
+function filterButtons() {
+  const items=Object.entries(filters).map(([key,info])=>{
+    const n=groupsOfRows[group].filter(info.match).length;
+    const b=node('button','',info.name);
+    b.append(node('b','',String(n)));
+    press(b,key===filter);
+    b.onclick=()=>{filter=key;refresh();};
+    return b;
+  });
+  items.push(node('small','','New errors count any language regression. Unresolved cases fail both versions. These can overlap.'));
+  el('filters').replaceChildren(...items);
+}
+function sourcePanel() {
+  for (const b of document.querySelectorAll('[data-doc]')) press(b,b.dataset.doc===selectedDoc);
+  const panel=el('document');
+  if (selectedDoc===null) {
+    panel.replaceChildren(node('p','docline','Both versions abstained. No document was expected or cited.'));
+    return;
+  }
+  const d=Object.hasOwn(docs,selectedDoc)?docs[selectedDoc]:null;
+  if (!d) {
+    panel.replaceChildren(node('p','docline',selectedDoc+' is absent from the supplied document set.'));
+    return;
+  }
+  const title=node('h3','docline',selectedDoc+'  ·  '+d.title);
+  title.lang=/[\u3400-\u9fff]/.test(d.title)?'zh':'en';
+  const excerpt=node('div','excerpt');
+  for (const [label,body] of [['Original text',d.body],['English summary',d.english]]) {
+    const box=node('div'), p=node('p','',body);
+    if (label==='Original text') p.lang=/[\u3400-\u9fff]/.test(body)?'zh':'en';
+    box.append(node('div','eyebrow',label),p);
+    excerpt.append(box);
+  }
+  panel.replaceChildren(title,excerpt);
+}
+function docButton(id,cls) {
+  const button=node('button',cls);
+  button.dataset.doc=id;
+  button.onclick=()=>{ selectedDoc=id; sourcePanel(); };
+  button.setAttribute('aria-controls','document');
+  return button;
+}
+function side(row,l) {
+  const pair=node('section','pair');
+  const heading=node('div','row');
+  heading.append(node('span','lang',languages[l]+' · '+l.toUpperCase()));
+  if (worsened(row,l)) heading.append(node('span','badge fail','New error'));
+  else if (improved(row,l)) heading.append(node('span','badge pass','Corrected'));
+  const prompt=node('p','prompt',row[l]);
+  prompt.lang=l;
+  const cards=node('div','pairGrid');
+  for (const [v,name] of Object.entries(versions)) {
+    const id=row[v][l], ok=correct(row,id);
+    const box=id===null ? node('div','ref noSource') : docButton(id,'ref');
+    const bar=node('span','row');
+    bar.append(node('span','label',name),node('span',ok?'badge pass':'badge fail',ok?'Pass':'Fail'));
+    box.append(bar,node('strong',id===null?'':'docid',citation(id)));
+    if (id!==null) {
+      const title=Object.hasOwn(docs,id)?docs[id].title:'Document unavailable';
+      box.append(node('small','',title));
+      box.setAttribute('aria-label',languages[l]+' '+name+' '+id+', '+(ok?'pass':'fail')+'. Read '+title);
+    }
+    cards.append(box);
+  }
+  pair.append(heading,prompt,cards);
+  return pair;
+}
+function show(row) {
+  choice=row;
+  const i=activeRows.indexOf(row);
+  el('picker').value=row.id;
+  el('previous').disabled=i<=0;
+  el('next').disabled=i===activeRows.length-1;
+  el('share').hidden=true;
+  resetCopy();
+  el('qid').textContent=row.id;
+  el('product').textContent=row.product;
+  el('context').textContent=groups[row.group]+' group  ·  Role: '+row.role+'  ·  As of '+row.as_of;
+  el('outcome').replaceChildren(...outcome(row).map(t=>node('span',
+    t==='Fixed'?'badge pass':t==='Both versions pass'?'badge neutral':'badge fail',t)));
+  el('expected').textContent=row.gold.length?'Accepted source'+(row.gold.length>1?'s':'')+': '+row.gold.join(' or '):'Expected response: abstain in both languages';
+  el('why').textContent=row.why;
+  el('comparison').replaceChildren(...languageKeys.map(l=>side(row,l)));
+  const ids=sourceIds(row);
+  // Open the candidate's incorrect source first. Keep the accepted IDs visible.
+  selectedDoc=languageKeys.map(l=>row.candidate[l]).find(id=>id!==null && !correct(row,id)) ?? ids[0] ?? null;
+  el('sources').replaceChildren(...ids.map(id=>{
+    const b=docButton(id,'docid');
+    b.textContent=id+(row.gold.includes(id)?' · accepted':'');
+    return b;
+  }));
+  sourcePanel();
+  document.title='ScopeBench · '+row.id+' · Bilingual release review';
+  const hash='#'+encodeURIComponent(row.id);
+  if (location.hash!==hash) {
+    try { history.replaceState(null,'',hash); }
+    catch (_) { location.hash=hash; }
+  }
+}
+function refresh() {
+  groupCards();
+  filterButtons();
+  activeRows=groupsOfRows[group].filter(filters[filter].match);
+  el('empty').hidden=activeRows.length!==0;
+  el('case').hidden=activeRows.length===0;
+  if (!activeRows.length) {
+    try { history.replaceState(null,'',location.pathname+location.search); } catch (_) {}
+    return;
+  }
+  el('picker').replaceChildren(...activeRows.map(r=>new Option(r.id+' · '+r.product+' · '+outcome(r).join(' + '),r.id)));
+  show(activeRows.includes(choice)?choice:activeRows[0]);
+}
+function route() {
+  const linked=rows.find(r=>'#'+encodeURIComponent(r.id)===location.hash) || defaultRow;
+  choice=linked;
+  group=linked.group;
+  filter='all';
+  refresh();
+}
+function resetCopy() {
+  clearTimeout(copyTimer);
+  el('copy').textContent='Copy case link';
+}
+async function copyLink() {
+  const local = !['http:','https:'].includes(location.protocol);
+  const link = (local?'':location.origin+location.pathname)+'#'+encodeURIComponent(choice.id);
+  const id=choice.id;
+  if (!local && navigator.clipboard) {
+    try {
+      await navigator.clipboard.writeText(link);
+      if (choice.id===id) {
+        el('copy').textContent='Link copied';
+        copyTimer=setTimeout(resetCopy,2000);
+      }
+      return;
+    } catch (_) { /* Manual selection also works without clipboard permissions. */ }
+  }
+  if (choice.id!==id) return;
+  el('shareLabel').textContent=local?'Share the HTML file and append this fragment to its address.':'Copy this case link.';
+  el('share').hidden=false;
+  el('address').value=link;
+  el('address').select();
+}
+function markdown(row) {
+  const escape = t=>String(t).replace(/[\\`*_{}\[\]<>|#~]/g,'\\$&').replace(/\r?\n/g,' ');
+  const block = t=>String(t).split(/\r?\n/).map(s=>'    '+s).join('\n');
+  const lines=[
+    '# ScopeBench release review · '+escape(row.id),'',
+    '- Release decision for the run: **'+escape(decision)+'**',
+    '- Evaluation group: '+groups[row.group],
+    '- Product: '+escape(row.product),
+    '- Role: '+escape(row.role),
+    '- As of: '+escape(row.as_of),
+    '- Case outcome: '+outcome(row).join(' / '),
+    '- Bilingual result: '+result(row,'base')+' → '+result(row,'candidate'),
+    '- Accepted response: '+(row.gold.length?row.gold.map(escape).join(' or '):'Abstain in both languages'),
+    '','## Rationale','',block(row.why),'',
+    '## Citation check','',
+    '| Language | Baseline | Candidate | Change |',
+    '| --- | --- | --- | --- |'
+  ];
+  for (const [l,lang] of Object.entries(languages)) {
+    const answers=versionKeys.map(v=>escape(citation(row[v][l]))+' ('+(correct(row,row[v][l])?'pass':'fail')+')');
+    const changed=worsened(row,l)?'New error':improved(row,l)?'Corrected':'Same verdict';
+    lines.push('| '+[lang,...answers,changed].join(' | ')+' |');
+  }
+  for(const [l,lang] of Object.entries(languages)) lines.push('', '## '+lang+' question','',block(row[l]));
+  lines.push('','## Source evidence');
+  const ids=sourceIds(row);
+  if (!ids.length) lines.push('','No source was expected or cited.');
+  for (const id of ids) {
+    const d=Object.hasOwn(docs,id)?docs[id]:null;
+    lines.push('','### '+escape(id)+(row.gold.includes(id)?' · accepted':''),'');
+    if (!d) {lines.push('Source unavailable.');continue;}
+    lines.push(escape(d.title),'','Original text','',block(d.body),'','English summary','',block(d.english));
+  }
+  return lines.join('\n')+'\n';
+}
+function save() {
+  const file=new Blob([markdown(choice)],{type:'text/markdown;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(file);
+  a.download='scopebench-'+choice.id.replace(/[^A-Za-z0-9_-]/g,'_')+'-review.md';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+el('decision').textContent=decision;
+el('decision').className=decision==='READY'?'pass':'fail';
+el('picker').onchange=e=>show(activeRows.find(r=>r.id===e.target.value));
+el('previous').onclick=()=>show(activeRows[activeRows.indexOf(choice)-1]);
+el('next').onclick=()=>show(activeRows[activeRows.indexOf(choice)+1]);
+el('clear').onclick=()=>{filter='all';refresh();};
+el('copy').onclick=copyLink;
+el('save').onclick=save;
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
