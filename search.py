@@ -93,8 +93,12 @@ def search(documents, scope, tokenize, k=3, threshold=0.55):
         if not matches:
             continue
         norm = 1.2 * (0.25 + 0.75 * sum(tf.values()) / mean_length)
-        score = sum(math.log1p((n - df[t] + 0.5) / (df[t] + 0.5)) *
-                    tf[t] * 2.2 / (tf[t] + norm) for t in matches)
+        # Preserve the original left-to-right BM25 accumulation. Python 3.12+
+        # changed sum(float), which changed three saved scores at the last bit.
+        score = 0.0
+        for t in matches:
+            idf = math.log1p((n - df[t] + 0.5) / (df[t] + 0.5))
+            score += idf * tf[t] * 2.2 / (tf[t] + norm)
         hits.append(dict(id=doc["id"], title=doc["title"], body=doc["body"],
                          score=score, matched=matches, coverage=len(matches) / len(terms)))
     hits.sort(key=lambda h: (-h["score"], h["id"]))

@@ -12,13 +12,15 @@ ScopeBench compares plain and bilingual BM25 under the same product, role and da
 
 ## 快速复现 / Quick start
 
+为便于跨版本核对，BM25 分数按已排序的词项逐项相加。旧版在 Python 3.9 与 3.13 上有三个分数的末位不同，排序与引用相同，但整份报告的校验值会变。保留原有相加顺序后，两版重建的示例报告逐字节一致。
+
 下载源码并解压，在包含 `scopebench.py` 的目录中运行以下命令。运行时无需联网或配置密钥。
 
 ```sh
 # Compare both retrievers and write index.html plus results.json
 python3 -B scopebench.py
 
-# Run all unit and integration tests
+# Run all 36 unit and integration tests
 python3 -B -m unittest -v
 
 # Inspect one scoped request
@@ -66,6 +68,32 @@ python3 -B scopebench.py --strict
 严格模式允许两组都答错的旧问题继续存在，报告将其单列为“持续错误”。自动化流程可进一步按 `summary.bilingual.false_citations` 设置绝对上限。
 
 ### 门槛调高就行吗？
+
+[门槛敏感性分析](sensitivity.py)固定两组排序，在同一组门槛下重放引用决策。对照点包括默认值 0.55、0.75、0.80、两个端点，以及任一组第一名实际出现过的全部词项覆盖率。同一项达到门槛时仍然允许引用，完全没有候选的题即使门槛为零也拒答。
+
+```sh
+python3 -B sensitivity.py
+python3 -B sensitivity.py --json > sensitivity-report.json
+python3 -B sensitivity.py --data my-set
+```
+
+下表节选双语组的结果。程序会打印两个检索器的全部对照点。最后一列列出相对上一行撤回引用的题号。
+
+| 门槛 | 正确引用 / 20 | 无依据误引 / 10 | 边界配对通过 / 6 | 撤回引用 |
+| --- | ---: | ---: | ---: | --- |
+| 0 | 20 | 4 | 5 | 无 |
+| 1/2 | 20 | 3 | 5 | Q29 |
+| 0.55 | 20 | 1 | 6 | Q21、Q26 |
+| 2/3 | 20 | 1 | 6 | 无 |
+| 3/4 | 20 | 0 | 6 | Q28 |
+| 4/5 | 18 | 0 | 6 | Q14、Q17 |
+| 1 | 17 | 0 | 6 | Q19 |
+
+**撤回一次引用可能修复误引，也可能漏掉有效证据。** Q28 的覆盖率正好是 2/3，设为 2/3 仍会错引。Q14 和 Q17 的覆盖率都是 3/4，超过这个值就会同时漏答。JSON 输出分列答错文档、无依据误引、漏答、失败配对和越界题号。即使最终拒答，越界候选也会让对应配对失败。
+
+门槛列表和引用决策都不使用答案标签，评分时才对照标签。[回归测试](test_sensitivity.py)把每个对照点的逐题引用与原检索器独立重跑的结果核对。分析脚本只输出诊断结果，不推荐门槛，也不改写原报告。应先在单独的开发集选定配置，再用未参与选择的留出集估计效果。
+
+如需查看两次完整网页报告，可以分别输出到新目录。
 
 ```sh
 python3 -B scopebench.py --threshold 0.75 --out trial-075
