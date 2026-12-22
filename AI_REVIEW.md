@@ -11,7 +11,7 @@
 
 These are article selections. A correct selection says nothing about the quality of a generated customer reply. The two AI sessions each received a single batch in one language, the same synthetic catalog, and a per-request list of eligible IDs. Neither packet contained the labels, the other language's requests, or either search policy's predictions. The two sets of selections happened to match on every ID. No live traffic or customer content was used.
 
-**Limits.** The examples and the review were AI-assisted and may share model biases. One batch per language, a small catalog visible in full and short articles make this a relatively easy reading task. Eligibility is supplied to the reviewer. The catalog includes articles outside a particular request's scope, so use this format only with synthetic or fully shareable content. The model snapshot, seed and sampling parameters were not pinned. Re-scoring is deterministic. New generations may differ. The [search release decision](DECISION.md) depends only on the two search policies.
+**Limits.** The model may favor patterns already present in the synthetic examples, so these results may overstate performance on independent data. One batch per language, a small catalog visible in full and short articles make this a relatively easy reading task. Eligibility is supplied to the reviewer. The catalog includes articles outside a particular request's scope, so use this format only with synthetic or fully shareable content. The model snapshot, seed and sampling parameters were not pinned. Re-scoring is deterministic. New generations may differ. The [search release decision](DECISION.md) depends only on the two search policies.
 
 ## Run a second review
 
