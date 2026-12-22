@@ -1,8 +1,8 @@
-# ScopeBench · Bilingual search release review
+# ScopeBench
 
-[**Review the invoice failure**](https://weizechen020420-sketch.github.io/scopebench/review.html#H23) · [Release decision](DECISION.md) · [Support handoff](SUPPORT.md) · [AI review](AI_REVIEW.md)
+A bilingual search update fixed eight development cases, then failed a new one. In [test H23](https://weizechen020420-sketch.github.io/scopebench/review.html#H23), the query asks which currencies an invoice supports. The English search returned D21, an article about downloading invoices. The Chinese search correctly returned nothing. The synthetic help center has no article that answers the question.
 
-**Would you ship a search change that passed every development case?** The candidate fixed eight pairs on the original set. On new wording it lost one. A customer asked which currencies were available, and the English result pointed to an article about where to download an invoice.
+**The update stays on hold.** The [candidate](candidate.py) expands bilingual terms, gives titles more weight and checks file formats. The original search remains the default. Both versions still have low pass rates on new wording.
 
 | English / Chinese question pairs | Current search | Candidate |
 | --- | ---: | ---: |
@@ -10,13 +10,11 @@
 | Additional cases | 8/24 | 7/24 |
 | Extra challenges about price and limits | 1/2 | 0/2 |
 
-**Decision · HOLD.** The [candidate](candidate.py) expands bilingual terms, gives titles extra weight and checks requested file formats. It runs alongside the original code during evaluation. The default search is unchanged. It also has known failures, including an unsupported PDF result. The [support note](SUPPORT.md) shows how to handle those cases.
+[Release decision](DECISION.md) · [Support handoff](SUPPORT.md) · [Stored model evaluations](AI_REVIEW.md)
 
-## Investigate a failure
+## Reproduce the failure
 
-1. Compare [Q12](https://weizechen020420-sketch.github.io/scopebench/review.html#Q12) with [H23](https://weizechen020420-sketch.github.io/scopebench/review.html#H23). Read the original article or its English gloss. Check what the customer actually asked.
-2. Change the set or filter for new errors. Export a case as Markdown to hand it to the next reviewer.
-3. Rebuild the evidence locally with Python 3.9+ and the standard library. The [interactive report](review.html) also works offline after download.
+Compare [H23](https://weizechen020420-sketch.github.io/scopebench/review.html#H23) with [Q12](https://weizechen020420-sketch.github.io/scopebench/review.html#Q12), a time zone query the candidate fixed. The [interactive report](review.html) includes the source articles and works offline. To rerun the checks, use Python 3.9+.
 
 ```sh
 python3 -B -m unittest discover
