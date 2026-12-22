@@ -7,7 +7,7 @@
 | English / Chinese question pairs | Current search | Candidate |
 | --- | ---: | ---: |
 | Development cases | 22/30 | 30/30 |
-| Independently written cases | 8/24 | 7/24 |
+| Additional cases | 8/24 | 7/24 |
 | Extra challenges about price and limits | 1/2 | 0/2 |
 
 **Decision · HOLD.** The [candidate](candidate.py) expands bilingual terms, gives titles extra weight and checks requested file formats. It runs alongside the original code during evaluation. The default search is unchanged. It also has known failures, including an unsupported PDF result. The [support note](SUPPORT.md) shows how to handle those cases.
@@ -31,7 +31,7 @@ The last command exits **1** for the current hold. The preceding checks should p
 
 A pair passes only when both languages cite an accepted article or both correctly abstain. For each query the evaluator removes ineligible documents and repeats the search to check that product, role and date filters isolate the results. [Review JSON](review.json) contains the cases, article text and predictions.
 
-The examples are synthetic. A separate AI-assisted author wrote the [24 additional pairs](unseen.json) from the document collection without access to the candidate implementation. The [two challenges](challenge.json) came from design work and are counted separately. Future tuning on these public examples calls for a fresh evaluation set. The [additional AI reading exercise](AI_REVIEW.md) uses stored selections and has no effect on the release gate.
+The examples are synthetic. The [24 additional pairs](unseen.json) are based on the document collection. The [two challenges](challenge.json) came from design work and are counted separately. Future tuning on these public examples calls for a fresh evaluation set. The [additional AI reading exercise](AI_REVIEW.md) uses stored selections and has no effect on the release gate.
 
 ## 中文导读
 
