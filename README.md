@@ -14,7 +14,7 @@ A bilingual search update fixed eight development cases, then failed a new one. 
 
 ## Reproduce the failure
 
-Compare [H23](https://weizechen020420-sketch.github.io/scopebench/review.html#H23) with [Q12](https://weizechen020420-sketch.github.io/scopebench/review.html#Q12), a time zone query the candidate fixed. The [interactive report](review.html) includes the source articles and works offline. To rerun the checks, use Python 3.9+.
+Compare [H23](https://weizechen020420-sketch.github.io/scopebench/review.html#H23) with [Q12](https://weizechen020420-sketch.github.io/scopebench/review.html#Q12), a time zone query the candidate fixed. The [interactive report](https://weizechen020420-sketch.github.io/scopebench/review.html) includes the source articles. For offline use, open `review.html` from the downloaded repository. To rerun the checks, use Python 3.9+.
 
 ```sh
 python3 -B -m unittest discover
@@ -33,13 +33,13 @@ The examples are synthetic. The [24 additional pairs](unseen.json) are based on 
 
 ## 中文导读
 
-先看 [H23 发票币种](https://weizechen020420-sketch.github.io/scopebench/review.html#H23)，再看 [Q12 时区设置](https://weizechen020420-sketch.github.io/scopebench/review.html#Q12)。前者展示新版如何答非所问，后者展示新版修好的问题。下面是原有基线实验，比较普通检索和双语检索。上面的新版实验用双语检索作为起点。
+先看 [H23 发票币种](https://weizechen020420-sketch.github.io/scopebench/review.html#H23)，再看 [Q12 时区设置](https://weizechen020420-sketch.github.io/scopebench/review.html#Q12)。新版修好了时区设置的检索，却在英文发票问题上引用了只讲下载步骤的文章。
 
 [在线评测报告](https://weizechen020420-sketch.github.io/scopebench/) · [单因素检索对照](https://weizechen020420-sketch.github.io/scopebench/counterfactual.html) · [下载源码](https://github.com/weizechen020420-sketch/scopebench/archive/refs/heads/main.zip)
 
-**给中英文帮助中心加一份能拦住错误引用的回归测试。**
+## 基线实验 · 普通检索与双语检索
 
-ScopeBench compares plain and bilingual BM25 under the same product, role and date constraints. It audits every returned document ID, checks paired boundary cases and writes a self-contained HTML report. Python 3.9+ with no third-party dependencies.
+两套 BM25 检索都按产品、角色和日期筛选文档，区别在于是否使用双语词表。上文的新版在双语词表的基础上继续改进。
 
 ![双语词表对照结果，正确引用从 11/20 增至 20/20，误引从 0/10 增至 1/10](comparison.svg)
 
@@ -47,7 +47,7 @@ ScopeBench compares plain and bilingual BM25 under the same product, role and da
 
 ## 换个问法，引用还对吗？
 
-[交互式对照页](counterfactual.html)默认展示 Q12。输入 `Change timezone settings` 时，双语检索正确引用 D12。换成“更改时区设置”后，第一名变成了讲定时巡检的 D04。选择“新增错误”还能看到另外 6 道换语言后漏答的题。切换检索方法、点击条形图或搜索编号可以缩小范围，也可以把当前记录导出为 JSON。
+[交互式对照页](https://weizechen020420-sketch.github.io/scopebench/counterfactual.html)默认展示 Q12。输入 `Change timezone settings` 时，双语检索正确引用 D12。换成“更改时区设置”后，第一名变成了讲定时巡检的 D04。选择“新增错误”还能看到另外 6 道换语言后漏答的题。切换检索方法、点击条形图或搜索编号可以缩小范围，也可以把当前记录导出为 JSON。
 
 [对照工具](counterfactual.py)从同一批 30 道题出发，每次只改一个字段。使用默认门槛 0.55 和前三名候选，结果如下。
 
